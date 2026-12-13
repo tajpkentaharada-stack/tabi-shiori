@@ -1,3 +1,4 @@
 # 平文の旅程データは絶対に入れない
 *.plain.json
+*.built.json
 .DS_Store
