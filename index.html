@@ -317,7 +317,7 @@ const PAL={
  cb:{sky:['#dcefe6','#f2f9f5'],far:'#b5d7c6',mid:'#6fae8f',near:'#2f7d5b',kind:'river'},
  gm:{sky:['#e4e8f1','#f6f7fb'],far:'#c9d1e2',mid:'#8e9cbb',near:'#4f5f86',kind:'snow'}};
 function scene(k,h=190,id='s'){
-  const p=PAL[k]||PAL.tk,g=`g${id}`;
+  const p=PAL[k]||PAL[T&&T.areas&&T.areas[k]&&T.areas[k].scene]||PAL.tk,g=`g${id}`;
   const base=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#${g})"/>`;
   const sun=`<circle cx="320" cy="56" r="26" fill="#fff" opacity=".85"/>`;
   let art='';
