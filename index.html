@@ -52,7 +52,17 @@ svg.scene{display:block;width:100%;height:auto}
 /* top bar */
 header{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 header .in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:56px}
-header h1{font-size:18px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .trip{flex:1;display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;text-align:left}
+header .trip h1{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .trip svg{flex:none;width:20px;height:20px;stroke:var(--sub);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#lock .back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:0;background:var(--bg);font-weight:700;font-size:16px;margin-top:18px}
+#lock .rec{margin-top:26px}
+#lock .rec h2{font-size:16px;color:var(--sub);font-weight:700;margin-bottom:8px}
+#lock .rec button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin-bottom:8px;border:0;border-radius:16px;background:var(--bg);text-align:left}
+#lock .rec button b{display:block;font-size:18px}
+#lock .rec button span{font-size:14px;color:var(--sub)}
+#lock .rec button i{margin-left:auto;font-style:normal;font-size:22px;color:var(--sub)}
+#lock .rec button.cur{box-shadow:inset 0 0 0 2px var(--shu)}
 header .lang{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--bg);font-size:15px;font-weight:700}
 
 /* today: scene + ticket */
@@ -183,10 +193,12 @@ nav button[aria-current]{color:var(--shu);background:var(--shuTint)}
 <div id="lock" hidden>
   <div id="lockScene"></div>
   <div class="box">
+    <button type="button" class="back" id="back" hidden>‹ 返回・戻る</button>
     <h1>旅遊手冊</h1>
     <p class="s">請輸入收到的暗號<br>合言葉を入れてください</p>
     <form id="f"><input id="pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="暗號 / 合言葉" aria-label="暗號"><button class="go" type="submit" id="go">打開 ・ 開く</button></form>
     <p class="err" id="err" role="alert"></p>
+    <div class="rec" id="rec"></div>
   </div>
 </div>
 
@@ -198,7 +210,7 @@ nav button[aria-current]{color:var(--shu);background:var(--shuTint)}
 </div>
 
 <div id="app" hidden>
-  <header><div class="in pad"><h1 id="ttl"></h1><button class="lang" id="lang" type="button"></button></div></header>
+  <header><div class="in pad"><button type="button" class="trip" id="trip" aria-label="切換旅程・旅行を切り替え"><h1 id="ttl"></h1><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="lang" id="lang" type="button"></button></div></header>
   <main id="view"></main>
   <nav><div class="in" id="tabs"></div></nav>
 </div>
@@ -217,13 +229,13 @@ const U={
   prev:'前一天',next:'後一天',ci:'入住',co:'退房',evTitle:'旅途中的驚喜',evLead:'這段期間、你會在附近的季節活動。日期是往年的參考，出發前請再查一次。',
   nearBy:'{d} 你在附近',latest:'搜尋最新資訊 ›',stays:'住宿與費用',staysLead:'想看預約內容，請點預約網站並登入。',free:'{d} 前可免費取消',
   total:'已知住宿費合計',unknown:'金額未填',sos:'緊急電話',police:'警察',fire:'救護車・火災',hotel:'今晚的旅館',phr:'用得到的日語',sayToday:'今天用得到的日語',show:'給對方看',speak:'念出來',close:'關閉',trans:'其他的話：用 Google 翻譯',
-  other:'換一個旅程（重新輸入暗號）',wrong:'暗號不對，請再確認一次',loading:'打開中…',lang:'日本語',nights:'{n} 晚',yen:'円',listLead:'{a} → {b}・{n}'},
+  other:'切換旅程・輸入其他暗號',wrong:'暗號不對，請再確認一次',loading:'打開中…',lang:'日本語',nights:'{n} 晚',yen:'円',listLead:'{a} → {b}・{n}'},
  ja:{wk:'日月火水木金土',day:'{n}日目 / 全{t}日',before:'出発まであと {n} 日',after:'旅行は終わりました',during:'旅行中',today:'今日',list:'旅程',ev:'出会い',info:'情報',
   plan:'今日の予定',stay:'今夜の宿',noStay:'帰国',map:'地図',route:'行き方',call:'電話',near:'寄り道候補',evToday:'この時期の催し',
   prev:'前の日',next:'次の日',ci:'チェックイン',co:'チェックアウト',evTitle:'旅先での出会い',evLead:'旅行中に近くで出会えそうな季節の催し。日付は例年の目安なので出発前に確認を。',
   nearBy:'{d} 近くにいる',latest:'最新情報を検索 ›',stays:'宿と料金',staysLead:'予約の詳細は予約サイトを開いてログインしてください。',free:'{d} まで無料キャンセル',
   total:'わかっている宿泊費の合計',unknown:'金額未入力',sos:'緊急連絡先',police:'警察',fire:'救急・火事',hotel:'今夜の宿',phr:'使える日本語',sayToday:'今日使える日本語',show:'相手に見せる',speak:'読み上げ',close:'閉じる',trans:'ほかの言葉は Google翻訳で',
-  other:'別の旅行を開く（合言葉を入れ直す）',wrong:'合言葉が違います',loading:'開いています…',lang:'中文',nights:'{n}泊',yen:'円',listLead:'{a} → {b}・{n}'}
+  other:'旅行を切り替える・合言葉を入れる',wrong:'合言葉が違います',loading:'開いています…',lang:'中文',nights:'{n}泊',yen:'円',listLead:'{a} → {b}・{n}'}
 };
 const PH=[['すみません。','不好意思。'],['ありがとうございます。','謝謝。'],['トイレはどこですか。','請問廁所在哪裡？'],['駅に着きました。迎えに来ていただけますか。','我們到車站了，可以來接我們嗎？'],['少し遅れます。','我們會晚一點到。'],['お風呂はどこですか。','請問溫泉在哪裡？'],['タクシーを呼んでいただけますか。','可以幫我們叫計程車嗎？'],['これをください。','我要這個。']];
 const I=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
@@ -299,10 +311,19 @@ async function open(p){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},key,unb64(j.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
-function showLock(msg=''){ $('lockScene').innerHTML=scene('cb',200,'lk');$('lock').hidden=false;$('app').hidden=true;$('err').textContent=msg }
+// 開いたことのある旅行（この端末だけに保存）
+const trips=()=>{try{return JSON.parse(store.get('shiori-trips')||'[]')}catch(_){return []}};
+function remember(p){const l=trips().filter(x=>x.p!==p);l.unshift({p,zh:T.title.zh,ja:T.title.ja,s:T.start,e:T.end});store.set('shiori-trips',JSON.stringify(l.slice(0,10)))}
+function showLock(msg=''){
+  $('lockScene').innerHTML=scene('cb',200,'lk');$('lock').hidden=false;$('app').hidden=true;$('err').textContent=msg;
+  $('back').hidden=!T;
+  const l=trips(),cp=store.get('shiori-pass');
+  $('rec').innerHTML=l.length?'<h2>最近看過的旅程・最近の旅行</h2>'+l.map(x=>`<button type="button" data-open="${esc(x.p)}" class="${T&&x.p===cp?'cur':''}"><div><b>${esc(x[lang]||x.zh)}</b><span>${md(x.s)} → ${md(x.e)}</span></div><i>›</i></button>`).join(''):'';
+  scrollTo(0,0);
+}
 async function tryOpen(p){
   $('err').textContent=U[lang].loading;
-  try{T=await open(p);store.set('shiori-pass',p);
+  try{T=await open(p);store.set('shiori-pass',p);remember(p);tab='today';
     if(location.hash!=='#p='+encodeURIComponent(p))history.replaceState(null,'','#p='+encodeURIComponent(p));
     start();}
   catch(e){showLock(U.zh.wrong+'／'+U.ja.wrong)}
@@ -374,12 +395,16 @@ function render(){
 function go(t,i){if(i!=null)cur=i;tab=t;render();scrollTo(0,0)}
 
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||!T)return;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open)return tryOpen(b.dataset.open);
+  if(b.id==='back'){$('lock').hidden=true;$('app').hidden=false;return}
+  if(!T)return;
+  if(b.id==='trip')return showLock();
   if(b.dataset.t)return go(b.dataset.t);
   if(b.dataset.go!=null)return go('today',+b.dataset.go);
   if(b.dataset.day!=null)return go('today',+b.dataset.day);
   if(b.id==='lang'){lang=lang==='zh'?'ja':'zh';store.set('shiori-lang',lang);return render()}
-  if(b.id==='other'){store.del('shiori-pass');history.replaceState(null,'',location.pathname);T=null;$('pass').value='';return showLock()}
+  if(b.id==='other')return showLock();
   if(b.hasAttribute('data-show')){const r=b.closest('.ph');return showPh(r.dataset.ja,r.dataset.zh)}
   if(b.hasAttribute('data-speak')){return say(b.closest('.ph').dataset.ja)}
   if(b.id==='sSpeak')return say($('sJa').textContent);
