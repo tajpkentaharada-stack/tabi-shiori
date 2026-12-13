@@ -53,14 +53,15 @@ async function table(lls) {
   const x = await r.json(); if (x.code !== 'Ok') throw new Error('table ' + x.code);
   return (a, b) => { const km = x.distances[a][b] / 1000; return km == null || isNaN(km) ? null : realMin(km, x.durations[a][b] / 60); };
 }
-async function dayCalc(d, prevK, stayK) {
+async function dayCalc(d, prevK, stayK, optK) {
   const drive = d.mode === 'driving';
-  const o0 = drive ? prevK : (stayK || prevK);
+  // 車の日・startPrev の日は前の夜の宿から。それ以外の電車の日は（荷物を置いてから動くので）今夜の宿から
+  const o0 = drive || d.startPrev ? prevK : (stayK || prevK);
   let from = o0 && j.stays[o0].ll ? { q: j.stays[o0].q, ll: j.stays[o0].ll } : null;
   const legs = [];
   let approx = false;
   for (const [k, p] of d.plan.entries()) {
-    if (!p[2]) continue;
+    if (!p[2] || (p[4] && p[4] !== optK)) continue;
     let ll = cacheLL[p[2]];
     const st = Object.values(j.stays).find(x => p[2].startsWith(x.q.split(' ')[0]) && x.ll);
     if (!ll && st) ll = st.ll;
@@ -100,7 +101,7 @@ for (const [i, d] of j.days.entries()) {
   if (d.opts || prevOpts) {
     d.optDay = d.opts ? d.date : pd.date;
     d.by = {};
-    for (const o of (d.opts || prevOpts)) d.by[o.k] = await dayCalc(d, d.opts ? pd && pd.stay : o.stay, d.opts ? o.stay : d.stay);
+    for (const o of (d.opts || prevOpts)) d.by[o.k] = await dayCalc(d, d.opts ? pd && pd.stay : o.stay, d.opts ? o.stay : d.stay, o.k);
   } else Object.assign(d, await dayCalc(d, pd && pd.stay, d.stay));
 }
 // 分かれ道の日：前の宿→各案の宿、各案の宿→翌日の宿

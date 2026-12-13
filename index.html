@@ -400,6 +400,7 @@ const optDayOf=d=>d.opts?d:d.optDay?T.days.find(x=>x.date===d.optDay):null;
 function optOf(d){const od=optDayOf(d);if(!od)return null;const k=store.get(optKey(od.date));return od.opts.find(x=>x.k===k)||od.opts[0]}
 function stayOf(d){return d&&d.opts?optOf(d).stay:d&&d.stay}
 const calc=d=>d.by?d.by[optOf(d).k]:d;
+const vis=(d,p)=>!p[4]||p[4]===(optOf(d)||{}).k;
 const hm=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const toM=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
 const favKey=()=>'shiori-fav-'+T.start;
@@ -426,13 +427,13 @@ function etaOf(d,i){
   if(d.mode!=='driving')return null;const c=calc(d),legs=c.legs||[];
   const dep=store.get('shiori-dep-'+T.start+'-'+d.date)||d.dep;let t=toM(dep);if(t==null)return null;
   const out={dep,at:[],approx:false};
-  d.plan.forEach((p,k)=>{const g=legs[k];
+  d.plan.forEach((p,k)=>{if(!vis(d,p))return;const g=legs[k];
     if(p[2]){if(g&&g.min!=null)t+=g.min;else{t+=20;out.approx=true}if(g&&g.approx)out.approx=true}
     const fx=toM(p[0]);if(fx!=null&&t<fx)t=fx;
     out.at[k]=t;t+=p[3]!=null?p[3]:/午|昼|晚|夕/.test(p[0]+L(p[1]))?60:0});
   if(c.legEnd){t+=c.legEnd.min!=null?c.legEnd.min:20;if(c.legEnd.approx||c.legEnd.miss)out.approx=true;out.end=t}
   const st=T.stays[stayOf(d)];
-  let arr=out.end;if(arr==null){const k=d.plan.findIndex(p=>p[2]&&st&&p[2].startsWith(st.q.split(' ')[0]));if(k>=0)arr=out.at[k]}
+  let arr=out.end;if(arr==null){const k=d.plan.findIndex(p=>vis(d,p)&&p[2]&&st&&p[2].startsWith(st.q.split(' ')[0]));if(k>=0)arr=out.at[k]}
   out.arr=arr;out.limit=st&&st.checkin;
   if(arr!=null&&st){const lim=toM(st.checkin);if(lim!=null&&arr>lim)out.warn=u('late',{c:st.checkin});else if(lim==null&&arr>18*60+30)out.warn=u('lateDin')}
   return out}
@@ -452,7 +453,7 @@ function dayHTML(i){
    <div class="dots">${T.days.map((_,k)=>`<i class="${k===i?'now':k<i?'on':''}"></i>`).join('')}</div>
    <div class="dn"><button type="button" data-go="${i-1}" ${i===0?'disabled':''} aria-label="${u('prev')}">‹</button><span>${esc(u('day',{n:i+1,t:T.days.length}))}</span><button type="button" data-go="${i+1}" ${i===T.days.length-1?'disabled':''} aria-label="${u('next')}">›</button></div>
   </div>
-  <div class="sec"><div class="lbl">${u('plan')}</div>${eta?`<div class="sumb"><label>${u('dep')} <input type="time" data-dep="${d.date}" value="${esc(eta.dep.padStart(5,'0'))}"></label>${eta.arr!=null?`<span>→ ${esc(u('arrive'))} ${hm(eta.arr)}</span>`:''}</div>${eta.warn?`<div class="warn">${esc(eta.warn)}</div>`:''}${eta.approx?`<p class="note">${u('approx')}</p>`:''}`:''}<ul class="tl">${d.plan.map((p,k)=>`${legHTML(d,k)}<li>${p[0]?`<span class="t">${esc(p[0])}</span>`:''}${p[2]?`<a class="pm" href="${esc(M(p[2]))}" ${ext}>${esc(L(p[1]))}<em>${ICON.pin}${u('map')}</em></a>`:esc(L(p[1]))}${eta&&eta.at[k]!=null&&(p[2]||/午|昼|晚|夕/.test(p[0]))?`<span class="eta">${esc(u('eta',{t:hm(eta.at[k])}))}</span>`:''}</li>`).join('')}${c.legEnd&&st?`${legHTML(d,0,c.legEnd,st.q)}<li><a class="pm" href="${esc(st.map)}" ${ext}>${esc(u('arrive'))}：${esc(L(st.short||st.name))}<em>${ICON.pin}${u('map')}</em></a>${eta&&eta.end!=null?`<span class="eta">${esc(u('eta',{t:hm(eta.end)}))}</span>`:''}</li>`:''}</ul>
+  <div class="sec"><div class="lbl">${u('plan')}</div>${eta?`<div class="sumb"><label>${u('dep')} <input type="time" data-dep="${d.date}" value="${esc(eta.dep.padStart(5,'0'))}"></label>${eta.arr!=null?`<span>→ ${esc(u('arrive'))} ${hm(eta.arr)}</span>`:''}</div>${eta.warn?`<div class="warn">${esc(eta.warn)}</div>`:''}${eta.approx?`<p class="note">${u('approx')}</p>`:''}`:''}<ul class="tl">${d.plan.map((p,k)=>!vis(d,p)?'':`${legHTML(d,k)}<li>${p[0]?`<span class="t">${esc(p[0])}</span>`:''}${p[2]?`<a class="pm" href="${esc(M(p[2]))}" ${ext}>${esc(L(p[1]))}<em>${ICON.pin}${u('map')}</em></a>`:esc(L(p[1]))}${eta&&eta.at[k]!=null&&(p[2]||/午|昼|晚|夕/.test(p[0]))?`<span class="eta">${esc(u('eta',{t:hm(eta.at[k])}))}</span>`:''}</li>`).join('')}${c.legEnd&&st?`${legHTML(d,0,c.legEnd,st.q)}<li><a class="pm" href="${esc(st.map)}" ${ext}>${esc(u('arrive'))}：${esc(L(st.short||st.name))}<em>${ICON.pin}${u('map')}</em></a>${eta&&eta.end!=null?`<span class="eta">${esc(u('eta',{t:hm(eta.end)}))}</span>`:''}</li>`:''}</ul>
    ${(d.links||[]).length?`<div class="btns">${d.links.map(l=>`<a class="btn o" href="${esc(l[1])}" ${ext}>${ICON.pin}${esc(L(l[0]))}</a>`).join('')}</div>`:''}</div>
   ${d.opts?optHTML(d):''}
   <div class="sec stay"><div class="lbl">${st?u('stay'):u('noStay')}${d.opts?`<span class="undec">${u('undec')}</span>`:''}</div>
