@@ -147,12 +147,23 @@ header .lang{min-height:40px;padding:0 16px;border-radius:999px;border:0;backgro
 .sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sos a{display:block;text-decoration:none;padding:14px 16px;border-radius:18px;background:var(--bg);font-size:15px;font-weight:700}
 .sos b{display:block;font-size:32px;font-weight:900;color:var(--shu);line-height:1.2}
-.ph{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
-.ph:first-of-type{border-top:0;padding-top:0}
-.ph div{flex:1}
-.ph .jp{font-family:"Noto Sans JP",sans-serif;font-size:20px;font-weight:700;line-height:1.4}
-.ph .zh{color:var(--sub);font-size:15px}
-.ph button{flex:none;min-height:44px;min-width:66px;border-radius:14px;border:0;background:var(--bg);font-weight:700;font-size:15px}
+.ph{padding:14px 0;border-top:1px solid var(--line)}
+.lbl+.ph{border-top:0;padding-top:0}
+.ph .jp{font-family:"Noto Sans JP",sans-serif;font-size:20px;font-weight:700;line-height:1.45}
+.ph .zh{color:var(--sub);font-size:16px;margin-top:2px}
+.ph .pb{display:flex;gap:8px;margin-top:10px}
+.ph .pb button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:14px;border:0;font-weight:700;font-size:16px;background:var(--shu);color:#fff}
+.ph .pb button.o{background:var(--bg);color:var(--ink)}
+.ph svg,.sb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.nosay [data-speak],body.nosay #sSpeak{display:none!important}
+#show{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+#show .hint{font-family:"Noto Sans JP",sans-serif;color:var(--sub);font-size:17px;font-weight:700;border-bottom:3px solid var(--shu);padding-bottom:10px}
+#show .big{flex:1;display:flex;align-items:center;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(34px,9vw,64px);line-height:1.35;color:var(--ink);overflow-wrap:anywhere;margin:12px 0}
+#show .zh{color:var(--sub);font-size:18px;margin-bottom:16px}
+.sb{display:flex;gap:10px}
+.sb button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:16px;border:0;font-weight:900;font-size:18px;background:var(--shu);color:#fff}
+.sb button.o{background:var(--bg);color:var(--ink)}
+.trans{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:16px;background:var(--aiTint);color:var(--ai);font-weight:700;text-decoration:none}
 .page .sec{margin:0 0 12px}
 .linkbtn{display:block;margin:18px auto 0;background:none;border:0;padding:12px;font-weight:700;color:var(--sub);text-decoration:underline;font-size:15px}
 
@@ -179,6 +190,13 @@ nav button[aria-current]{color:var(--shu);background:var(--shuTint)}
   </div>
 </div>
 
+<div id="show" hidden role="dialog" aria-modal="true" aria-labelledby="sJa">
+  <p class="hint">すみません。こちらをご覧ください。</p>
+  <p class="big" id="sJa"></p>
+  <p class="zh" id="sZh"></p>
+  <div class="sb"><button type="button" id="sSpeak"></button><button type="button" class="o" id="sClose"></button></div>
+</div>
+
 <div id="app" hidden>
   <header><div class="in pad"><h1 id="ttl"></h1><button class="lang" id="lang" type="button"></button></div></header>
   <main id="view"></main>
@@ -198,16 +216,16 @@ const U={
   plan:'今天的安排',stay:'今晚住宿',noStay:'回國',map:'地圖',route:'怎麼去',call:'打電話',near:'附近可以去',evToday:'這幾天剛好有',
   prev:'前一天',next:'後一天',ci:'入住',co:'退房',evTitle:'旅途中的驚喜',evLead:'這段期間、你會在附近的季節活動。日期是往年的參考，出發前請再查一次。',
   nearBy:'{d} 你在附近',latest:'搜尋最新資訊 ›',stays:'住宿與費用',staysLead:'想看預約內容，請點預約網站並登入。',free:'{d} 前可免費取消',
-  total:'已知住宿費合計',unknown:'金額未填',sos:'緊急電話',police:'警察',fire:'救護車・火災',hotel:'今晚的旅館',phr:'用得到的日語',copy:'複製',copied:'已複製',
+  total:'已知住宿費合計',unknown:'金額未填',sos:'緊急電話',police:'警察',fire:'救護車・火災',hotel:'今晚的旅館',phr:'用得到的日語',sayToday:'今天用得到的日語',show:'給對方看',speak:'念出來',close:'關閉',trans:'其他的話：用 Google 翻譯',
   other:'換一個旅程（重新輸入暗號）',wrong:'暗號不對，請再確認一次',loading:'打開中…',lang:'日本語',nights:'{n} 晚',yen:'円',listLead:'{a} → {b}・{n}'},
  ja:{wk:'日月火水木金土',day:'{n}日目 / 全{t}日',before:'出発まであと {n} 日',after:'旅行は終わりました',during:'旅行中',today:'今日',list:'旅程',ev:'出会い',info:'情報',
   plan:'今日の予定',stay:'今夜の宿',noStay:'帰国',map:'地図',route:'行き方',call:'電話',near:'寄り道候補',evToday:'この時期の催し',
   prev:'前の日',next:'次の日',ci:'チェックイン',co:'チェックアウト',evTitle:'旅先での出会い',evLead:'旅行中に近くで出会えそうな季節の催し。日付は例年の目安なので出発前に確認を。',
   nearBy:'{d} 近くにいる',latest:'最新情報を検索 ›',stays:'宿と料金',staysLead:'予約の詳細は予約サイトを開いてログインしてください。',free:'{d} まで無料キャンセル',
-  total:'わかっている宿泊費の合計',unknown:'金額未入力',sos:'緊急連絡先',police:'警察',fire:'救急・火事',hotel:'今夜の宿',phr:'使える日本語',copy:'コピー',copied:'コピー済',
+  total:'わかっている宿泊費の合計',unknown:'金額未入力',sos:'緊急連絡先',police:'警察',fire:'救急・火事',hotel:'今夜の宿',phr:'使える日本語',sayToday:'今日使える日本語',show:'相手に見せる',speak:'読み上げ',close:'閉じる',trans:'ほかの言葉は Google翻訳で',
   other:'別の旅行を開く（合言葉を入れ直す）',wrong:'合言葉が違います',loading:'開いています…',lang:'中文',nights:'{n}泊',yen:'円',listLead:'{a} → {b}・{n}'}
 };
-const PH=[['予約している〇〇です。','我是有預約的〇〇。'],['駅に着きました。迎えに来ていただけますか。','我們到車站了，可以來接我們嗎？'],['少し遅れます。','我們會晚一點到。'],['お風呂はどこですか。','請問溫泉在哪裡？'],['タクシーを呼んでいただけますか。','可以幫我們叫計程車嗎？'],['これをください。','我要這個。']];
+const PH=[['すみません。','不好意思。'],['ありがとうございます。','謝謝。'],['トイレはどこですか。','請問廁所在哪裡？'],['駅に着きました。迎えに来ていただけますか。','我們到車站了，可以來接我們嗎？'],['少し遅れます。','我們會晚一點到。'],['お風呂はどこですか。','請問溫泉在哪裡？'],['タクシーを呼んでいただけますか。','可以幫我們叫計程車嗎？'],['これをください。','我要這個。']];
 const I=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 const ICON={today:I('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
  list:I('<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9M11 12h6"/>'),
@@ -216,6 +234,9 @@ const ICON={today:I('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M
  pin:I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
  train:I('<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/>'),
  tel:I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+ eye:I('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>'),
+ spk:I('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'),
+ globe:I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),
  star:I('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>')};
 
 /* 地域ごとのイラスト（空の色と景色） */
@@ -294,6 +315,7 @@ function tabsHTML(){return ['today','list','ev','info'].map(k=>`<button type="bu
 function inEv(e,d){const x=d.date.slice(5);return e.area===d.area&&x>=e.from&&x<=e.to}
 function status(){const n=daysTo(T.start);if(n>0)return u('before',{n});if(daysTo(T.end)<0)return u('after');return u('during')}
 
+const phHTML=p=>`<div class="ph" data-ja="${esc(p[0])}" data-zh="${esc(p[1])}"><div class="jp">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div><div class="pb"><button type="button" data-show>${ICON.eye}${u('show')}</button><button type="button" class="o" data-speak>${ICON.spk}${u('speak')}</button></div></div>`;
 function dayHTML(i){
   const d=T.days[i],st=d.stay&&T.stays[d.stay],evs=T.events.filter(e=>inEv(e,d));
   const book=st&&st.bookings.find(b=>b.note);const tIdx=-daysTo(T.start);
@@ -312,6 +334,7 @@ function dayHTML(i){
     ${st.tips?`<p class="tip">${esc(L(st.tips))}</p>`:''}
     <div class="btns"><a class="btn" href="${esc(st.map)}" ${ext}>${ICON.pin}${u('map')}</a>${d.from?`<a class="btn o" href="${esc(R(d.from,st.q))}" ${ext}>${ICON.train}${u('route')}</a>`:''}${st.tel?`<a class="btn o" href="tel:${esc(st.tel.replace(/-/g,''))}">${ICON.tel}${u('call')}</a>`:''}</div>`
    :`<div class="btns"><a class="btn" href="${esc(R(d.from,d.to))}" ${ext}>${ICON.train}${u('route')}</a></div>`}</div>
+  ${(d.say||[]).length?`<div class="sec"><div class="lbl">${u('sayToday')}</div>${d.say.map(phHTML).join('')}</div>`:''}
   ${evs.length?`<div class="sec"><div class="lbl">${u('evToday')}</div>${evs.map(e=>`<a class="ev" href="${esc(S(e.q))}" ${ext}><span class="ic">${ICON.star}</span><div><b>${esc(L(e.name))}</b><span>${esc(L(e.when))}</span></div></a>`).join('')}</div>`:''}
   ${d.spots.length?`<div class="sec"><div class="lbl">${u('near')}</div>${d.spots.map(s=>`<a class="spot" href="${esc(S(s[2]))}" ${ext}><div><b>${esc(L(s[0]))}</b><p>${esc(L(s[1]))}</p></div><em>›</em></a>`).join('')}</div>`:''}`;
 }
@@ -338,7 +361,7 @@ function infoHTML(){
   <div class="sec">${rows}<div class="tot"><span>${u('total')}</span><b>${yen(sum)}</b></div></div>
   <div class="sec"><div class="lbl">${u('sos')}</div><div class="sos"><a href="tel:110">${u('police')}<b>110</b></a><a href="tel:119">${u('fire')}<b>119</b></a>
    ${st&&st.tel?`<a href="tel:${esc(st.tel.replace(/-/g,''))}" style="grid-column:1/-1">${u('hotel')}・${esc(L(st.name))}<b>${esc(st.tel)}</b></a>`:''}</div></div>
-  <div class="sec"><div class="lbl">${u('phr')}</div>${PH.map((p,i)=>`<div class="ph"><div><div class="jp">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div></div><button type="button" data-cp="${i}">${u('copy')}</button></div>`).join('')}</div>
+  <div class="sec"><div class="lbl">${u('phr')}</div>${PH.map(phHTML).join('')}<a class="trans" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" ${ext}>${ICON.globe}${u('trans')}</a></div>
   <button type="button" class="linkbtn" id="other">${u('other')}</button></div>`;
 }
 
@@ -357,10 +380,24 @@ document.addEventListener('click',async e=>{
   if(b.dataset.day!=null)return go('today',+b.dataset.day);
   if(b.id==='lang'){lang=lang==='zh'?'ja':'zh';store.set('shiori-lang',lang);return render()}
   if(b.id==='other'){store.del('shiori-pass');history.replaceState(null,'',location.pathname);T=null;$('pass').value='';return showLock()}
-  if(b.dataset.cp!=null){try{await navigator.clipboard.writeText(PH[b.dataset.cp][0]);b.textContent=u('copied')}catch(_){}}
+  if(b.hasAttribute('data-show')){const r=b.closest('.ph');return showPh(r.dataset.ja,r.dataset.zh)}
+  if(b.hasAttribute('data-speak')){return say(b.closest('.ph').dataset.ja)}
+  if(b.id==='sSpeak')return say($('sJa').textContent);
+  if(b.id==='sClose')return closePh();
 });
+// 見せる画面と読み上げ
+let lastFocus=null;
+function showPh(ja,zh){lastFocus=document.activeElement;$('sJa').textContent=ja;$('sZh').textContent=zh;
+  $('sSpeak').innerHTML=ICON.spk+esc(u('speak'));$('sClose').textContent=u('close');$('show').hidden=false;$('sClose').focus()}
+function closePh(){$('show').hidden=true;try{speechSynthesis.cancel()}catch(_){}lastFocus&&lastFocus.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('show').hidden)closePh()});
+const ss=window.speechSynthesis;
+function jaVoice(){return ss?ss.getVoices().find(v=>/^ja/i.test(v.lang)):null}
+function checkVoice(){if(!ss){document.body.classList.add('nosay');return}const v=ss.getVoices();if(v.length&&!jaVoice())document.body.classList.add('nosay');else document.body.classList.remove('nosay')}
+if(ss){checkVoice();ss.addEventListener?.('voiceschanged',checkVoice)}else document.body.classList.add('nosay');
+function say(t){if(!ss)return;ss.cancel();const x=new SpeechSynthesisUtterance(t);x.lang='ja-JP';const v=jaVoice();if(v)x.voice=v;x.rate=.85;ss.speak(x)}
 let sx=null,sy=0;
-document.addEventListener('touchstart',e=>{if(tab==='today'&&T){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchstart',e=>{if(tab==='today'&&T&&$('show').hidden){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
 document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=cur+(dx<0?1:-1);if(n>=0&&n<T.days.length)go('today',n)}},{passive:true});
 
 const m=location.hash.match(/^#p=(.+)$/);
