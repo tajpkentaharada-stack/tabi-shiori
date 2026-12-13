@@ -6,7 +6,7 @@
 <title>旅遊手冊</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="打開後輸入暗號，就能用手機看行程。旅のしおり">
-<meta name="theme-color" content="#14171c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="旅遊手冊・旅のしおり">
 <meta property="og:description" content="點開就能看每天的行程、住宿和附近的活動">
@@ -19,140 +19,168 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14171c,#eef0f4);--sub:light-dark(#5b6270,#a6adba);
---line:light-dark(#e6e8ec,#262a33);--card:light-dark(#f3f4f6,#191c23);--c:#14171c;
---nav:light-dark(#ffffff,#14171c)}
+:root{color-scheme:light;
+--bg:#f4f5f7;--paper:#ffffff;--ink:#1c1d21;--sub:#5f6470;--line:#e7e8ec;
+--shu:#d9482b;--shuInk:#b23a1f;--shuTint:#fdece7;
+--ai:#24467a;--aiTint:#e9eff8;
+--sh:0 1px 2px rgba(20,24,40,.06),0 8px 24px rgba(20,24,40,.08)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-:lang(ja) body,body.ja{font-family:"Noto Sans JP","Noto Sans TC",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.ja{font-family:"Noto Sans JP","Noto Sans TC",system-ui,sans-serif}
 a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
-h1,h2,h3{margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2}
 p{margin:0}
 .pad{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
-main{max-width:640px;margin:0 auto;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+main{max-width:600px;margin:0 auto;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+svg.scene{display:block;width:100%;height:auto}
 
-/* lock screen */
-#lock{min-height:100%;display:grid;place-items:center;padding:24px;background:#14171c;color:#fff}
-#lock .box{width:100%;max-width:380px}
-#lock h1{font-size:40px;font-weight:900}
-#lock p{color:#c9ced8;margin:8px 0 22px}
-#lock input{width:100%;font-size:20px;padding:14px 16px;border-radius:14px;border:2px solid #3a404c;background:#1e222a;color:#fff}
-#lock button{width:100%;margin-top:12px;min-height:54px;border:0;border-radius:14px;background:#fff;color:#14171c;font-weight:900;font-size:19px}
-#lock .err{color:#ff8a80;min-height:1.6em;margin-top:10px}
-.line{display:flex;height:8px;margin:0 0 26px}
-.line i{flex:1}
+/* lock */
+#lock{min-height:100%;background:var(--paper)}
+#lock .box{max-width:420px;margin:0 auto;padding:28px 22px 40px}
+#lock h1{font-size:40px;font-weight:900;margin-top:22px}
+#lock p.s{color:var(--sub);margin:6px 0 22px;font-size:17px}
+#lock input{width:100%;font-size:20px;padding:15px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg)}
+#lock input:focus{border-color:var(--shu);outline:none;background:#fff}
+#lock .go{width:100%;margin-top:12px;min-height:56px;border:0;border-radius:16px;background:var(--shu);color:#fff;font-weight:900;font-size:19px}
+#lock .err{color:var(--shuInk);min-height:1.6em;margin-top:12px;font-size:16px}
 
 /* top bar */
-header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:56px}
-header h1{font-size:19px;font-weight:900;flex:1}
-header .lang{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:15px;font-weight:700}
-.prog{display:flex;gap:3px;max-width:640px;margin:0 auto 8px}
-.prog i{flex:1;height:5px;border-radius:3px;background:var(--a);opacity:.25}
-.prog i.on{opacity:1}
+header{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:56px}
+header h1{font-size:18px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .lang{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--bg);font-size:15px;font-weight:700}
 
-/* day card */
-.dhead{background:var(--c);color:#fff;padding-top:22px;padding-bottom:22px}
-.dhead .n{font-size:15px;font-weight:700;opacity:.9}
-.dhead .dt{font-size:44px;font-weight:900;line-height:1.05;margin-top:2px}
-.dhead .pl{font-size:26px;font-weight:900;margin-top:2px}
-.dnav{display:flex;gap:10px;margin-top:16px}
-.dnav button{flex:1;min-height:46px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px}
-.dnav button:disabled{opacity:.35}
-.sec{padding-top:22px}
-.lbl{font-size:14px;font-weight:700;color:var(--sub);margin-bottom:8px}
-.plan{list-style:none;margin:0;padding:0}
-.plan li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
-.plan .t{flex:none;width:3.2em;font-weight:900;color:var(--c2)}
-.stay{background:var(--card);border-radius:18px;padding:18px}
-.stay .nm{font-size:22px;font-weight:900;line-height:1.3}
-.stay .mt{color:var(--sub);font-size:16px;margin-top:4px}
-.stay .tip{margin-top:10px;font-size:16px;padding:10px 12px;border-radius:10px;background:light-dark(#fff4d6,#2b2410)}
-.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 12px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:16px;border:0;text-align:center}
-.btn.o{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.ev{display:block;text-decoration:none;border-radius:14px;padding:14px 16px;background:var(--c);color:#fff;margin-bottom:8px}
-.ev b{font-size:18px}
-.ev span{display:block;font-size:15px;opacity:.9}
-.spot{display:flex;align-items:center;gap:12px;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+/* today: scene + ticket */
+.hero{position:relative;background:var(--sky)}
+.hero .cd{position:absolute;left:18px;top:14px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;color:var(--ink)}
+.ticket{position:relative;margin:-44px 14px 0;background:var(--paper);border-radius:24px;box-shadow:var(--sh);padding:20px 20px 18px}
+.ticket .top{display:flex;align-items:flex-end;gap:12px}
+.ticket .dt{font-size:54px;font-weight:900;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.ticket .wd{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--shu);color:#fff;font-weight:900;font-size:20px;margin-bottom:4px}
+.ticket .pl{font-size:28px;font-weight:900;margin-top:10px;line-height:1.25}
+.ticket .area{font-size:15px;color:var(--sub);font-weight:500}
+.dots{display:flex;gap:5px;margin-top:16px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--shu)}
+.dots i.now{background:var(--shu);box-shadow:0 0 0 3px var(--shuTint)}
+.dn{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:15px;color:var(--sub)}
+.dn button{min-width:48px;min-height:48px;border-radius:50%;border:0;background:var(--bg);font-size:24px;font-weight:700;color:var(--ink);display:grid;place-items:center}
+.dn button:disabled{opacity:.3;cursor:default}
+
+.sec{margin:16px 14px 0;background:var(--paper);border-radius:22px;box-shadow:var(--sh);padding:18px 20px}
+.lbl{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--sub);margin-bottom:10px}
+.lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--shu)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:6px 0 12px 26px;font-size:18px}
+.tl li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--shu);background:#fff}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:9px;top:30px;bottom:-6px;width:2px;background:var(--line)}
+.tl .t{display:block;font-weight:900;color:var(--shuInk);font-size:16px;line-height:1.3}
+.stay .nm{font-size:23px;font-weight:900;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--aiTint);color:var(--ai);font-size:15px;font-weight:700}
+.tip{margin-top:12px;font-size:16px;line-height:1.6;padding:12px 14px;border-radius:14px;background:var(--shuTint)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{flex:1 1 130px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 14px;border-radius:16px;background:var(--shu);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border:0;text-align:center}
+.btn.o{background:var(--bg);color:var(--ink)}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ev{display:flex;gap:12px;align-items:center;text-decoration:none;padding:12px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0;padding-top:2px}
+.ev .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--shuTint);display:grid;place-items:center}
+.ev .ic svg{width:22px;height:22px;stroke:var(--shu);fill:none;stroke-width:2.2;stroke-linejoin:round}
+.ev b{font-size:18px;display:block;line-height:1.35}
+.ev span{font-size:15px;color:var(--sub)}
+.spot{display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 0;border-top:1px solid var(--line)}
+.spot:first-of-type{border-top:0;padding-top:2px}
 .spot div{flex:1}
-.spot b{font-size:18px}
-.spot p{color:var(--sub);font-size:15px}
-.spot em{font-style:normal;font-weight:700;color:var(--c2);font-size:15px;flex:none}
+.spot b{font-size:18px;display:block;line-height:1.35}
+.spot p{color:var(--sub);font-size:15px;line-height:1.5}
+.spot em{flex:none;font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;color:var(--sub)}
 
-/* list view */
-.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
-.row .bar{width:8px;align-self:stretch;border-radius:4px;background:var(--a)}
-.row .d{width:4.2em;flex:none}
-.row .d b{display:block;font-size:20px;font-weight:900;line-height:1.1}
+/* list */
+.page{padding:22px 14px 0}
+.page h2{font-size:28px;font-weight:900;padding:0 6px}
+.lead{color:var(--sub);font-size:16px;margin:6px 6px 14px}
+.days{list-style:none;margin:0;padding:0;position:relative}
+.days li{position:relative;padding-left:34px;margin-bottom:10px}
+.days li::before{content:"";position:absolute;left:12px;top:0;bottom:-10px;width:2px;background:var(--line)}
+.days li:last-child::before{bottom:50%}
+.days li:first-child::before{top:50%}
+.days li::after{content:"";position:absolute;left:6px;top:50%;margin-top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--shu)}
+.days li.past::after{background:var(--shu)}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--paper);box-shadow:var(--sh);text-align:left}
+.row.now{box-shadow:0 0 0 2.5px var(--shu),var(--sh)}
+.row .d{flex:none;width:3.4em}
+.row .d b{display:block;font-size:22px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
 .row .d span{font-size:14px;color:var(--sub)}
 .row .p{flex:1}
-.row .p b{font-size:18px}
-.row .p span{display:block;font-size:15px;color:var(--sub);line-height:1.35}
-.row.today{background:var(--card)}
-.row::after{content:"›";font-size:26px;color:var(--sub)}
-h2{font-size:26px;font-weight:900;padding-top:22px}
-.lead{color:var(--sub);margin:4px 0 6px;font-size:15px}
+.row .p b{font-size:18px;display:block;line-height:1.35}
+.row .p span{display:block;font-size:15px;color:var(--sub);line-height:1.4}
+.row svg.mini{flex:none;width:64px;height:44px;border-radius:12px}
 
 /* events */
-.card{border-radius:18px;background:var(--card);padding:16px 18px;margin-top:12px;border-left:8px solid var(--a)}
-.card h3{font-size:20px;font-weight:900}
-.card .w{font-weight:700;margin-top:2px}
-.card p{font-size:16px;margin-top:6px}
-.card .near{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--a);color:#fff;font-weight:700;font-size:15px}
-.card a{display:inline-block;margin-top:10px;font-weight:700;color:var(--ink)}
+.card{background:var(--paper);border-radius:22px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.card .bd{padding:16px 18px 18px}
+.card h3{font-size:21px;font-weight:900}
+.card .w{font-weight:700;color:var(--shuInk);margin-top:2px;font-size:16px}
+.card p{font-size:16px;margin-top:6px;color:var(--ink)}
+.near{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 14px;border-radius:999px;background:var(--shu);color:#fff;font-weight:700;font-size:15px}
+.more{display:inline-block;margin-top:12px;margin-left:6px;font-weight:700;font-size:16px;color:var(--ai)}
 
 /* info */
-.st{padding:16px 0;border-bottom:1px solid var(--line)}
-.st .when{font-size:14px;color:var(--sub);font-weight:700}
-.st .nm{font-size:19px;font-weight:900}
-.bk{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:8px;font-size:16px}
-.bk .y{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
-.bk .f{font-size:14px;color:var(--sub)}
-.bk a{font-weight:700}
-.tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 18px;border-radius:16px;background:var(--card);margin-top:12px}
-.tot b{font-size:28px;font-weight:900}
-.sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.sos a{display:block;text-decoration:none;padding:14px;border-radius:14px;background:var(--card);font-size:15px}
-.sos b{display:block;font-size:28px;font-weight:900;color:#e6261f}
-.ph{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.st{padding:14px 0;border-top:1px solid var(--line)}
+.st:first-child{border-top:0;padding-top:0}
+.st .when{font-size:15px;color:var(--sub);font-weight:700}
+.st .nm{font-size:19px;font-weight:900;line-height:1.35}
+.bk{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:8px}
+.bk .y{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.bk .n{font-size:15px;color:var(--sub)}
+.bk .f{flex-basis:100%;font-size:14px;color:var(--sub)}
+.bk a{font-weight:700;font-size:15px;color:var(--ai)}
+.tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px;padding:16px 18px;border-radius:18px;background:var(--shuTint)}
+.tot span{font-weight:700}
+.tot b{font-size:30px;font-weight:900;color:var(--shuInk);font-variant-numeric:tabular-nums}
+.sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sos a{display:block;text-decoration:none;padding:14px 16px;border-radius:18px;background:var(--bg);font-size:15px;font-weight:700}
+.sos b{display:block;font-size:32px;font-weight:900;color:var(--shu);line-height:1.2}
+.ph{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.ph:first-of-type{border-top:0;padding-top:0}
 .ph div{flex:1}
 .ph .jp{font-family:"Noto Sans JP",sans-serif;font-size:20px;font-weight:700;line-height:1.4}
 .ph .zh{color:var(--sub);font-size:15px}
-.ph button{flex:none;min-height:46px;min-width:64px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
-.foot{color:var(--sub);font-size:14px;padding-top:26px}
-.linkbtn{background:none;border:0;padding:12px 0;font-weight:700;text-decoration:underline;color:var(--sub);cursor:pointer}
+.ph button{flex:none;min-height:44px;min-width:66px;border-radius:14px;border:0;background:var(--bg);font-weight:700;font-size:15px}
+.page .sec{margin:0 0 12px}
+.linkbtn{display:block;margin:18px auto 0;background:none;border:0;padding:12px;font-weight:700;color:var(--sub);text-decoration:underline;font-size:15px}
 
 /* bottom nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{border:0;background:none;min-height:64px;display:grid;place-items:center;gap:0;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer;padding:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px}
+nav button{border:0;background:none;min-height:60px;display:grid;place-items:center;align-content:center;gap:2px;font-size:14px;font-weight:700;color:var(--sub);border-radius:16px}
 nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current]{color:var(--ink)}
-nav button[aria-current] svg{stroke-width:2.6}
+nav button[aria-current]{color:var(--shu);background:var(--shuTint)}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.steam{animation:rise 5s ease-in-out infinite}.steam:nth-child(2){animation-delay:-1.7s}.steam:nth-child(3){animation-delay:-3.4s}}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}40%{opacity:.7}100%{transform:translateY(-26px);opacity:0}}
 </style>
 </head>
 <body>
 
 <div id="lock" hidden>
+  <div id="lockScene"></div>
   <div class="box">
-    <div class="line"><i style="background:#e6261f"></i><i style="background:#0a5cff"></i><i style="background:#00a05a"></i><i style="background:#e09a00"></i></div>
     <h1>旅遊手冊</h1>
-    <p>請輸入收到的暗號<br><span style="font-size:15px">合言葉を入れてください</span></p>
-    <form id="f"><input id="pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="暗號 / 合言葉" aria-label="暗號"><button type="submit" id="go">打開</button></form>
+    <p class="s">請輸入收到的暗號<br>合言葉を入れてください</p>
+    <form id="f"><input id="pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="暗號 / 合言葉" aria-label="暗號"><button class="go" type="submit" id="go">打開 ・ 開く</button></form>
     <p class="err" id="err" role="alert"></p>
   </div>
 </div>
 
 <div id="app" hidden>
-  <header><div class="in pad"><h1 id="ttl"></h1><button class="lang" id="lang" type="button"></button></div><div class="prog pad" id="prog"></div></header>
+  <header><div class="in pad"><h1 id="ttl"></h1><button class="lang" id="lang" type="button"></button></div></header>
   <main id="view"></main>
   <nav><div class="in" id="tabs"></div></nav>
 </div>
@@ -166,26 +194,67 @@ const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
 
 const U={
- zh:{wk:'日一二三四五六',day:'第{n}天・共{t}天',before:'還有 {n} 天出發',after:'旅程結束了',today:'今天',list:'行程',ev:'驚喜',info:'資訊',
-  plan:'今天的安排',stay:'今晚住宿',noStay:'回國',map:'地圖',route:'怎麼去（電車）',call:'打電話',search:'搜尋',near:'附近可以去',evToday:'這幾天剛好有',
-  prev:'‹ 前一天',next:'後一天 ›',ci:'入住',co:'退房',evTitle:'旅行中可能遇到的活動',evLead:'日期是往年的參考，出發前請點「搜尋最新資訊」再確認。',
-  nearBy:'{d} 你在附近',latest:'搜尋最新資訊 ›',stays:'住宿與費用',staysLead:'想看預約內容，請點預約網站並登入自己的帳號。',free:'{d} 前可免費取消',
-  total:'已知住宿費合計',unknown:'金額未填',site:'預約網站 ›',sos:'緊急電話',police:'警察',fire:'救護車・火災',hotel:'今晚的旅館',phr:'用得到的日語',copy:'複製',copied:'已複製',
-  other:'換一個旅程（重新輸入暗號）',wrong:'暗號不對，請再確認一次',loading:'打開中…',lang:'日本語',nights:'{n}晚',yen:'円'},
- ja:{wk:'日月火水木金土',day:'{n}日目・全{t}日',before:'出発まであと {n} 日',after:'旅行は終わりました',today:'今日',list:'旅程',ev:'出会い',info:'情報',
-  plan:'今日の予定',stay:'今夜の宿',noStay:'帰国',map:'地図',route:'行き方（電車）',call:'電話',search:'検索',near:'寄り道候補',evToday:'この時期の催し',
-  prev:'‹ 前の日',next:'次の日 ›',ci:'チェックイン',co:'チェックアウト',evTitle:'旅行中に出会えそうな催し',evLead:'日付は例年の目安。出発前に「最新情報を検索」で確認を。',
-  nearBy:'{d} 近くにいる',latest:'最新情報を検索 ›',stays:'宿と料金',staysLead:'予約の詳細は予約サイトを開いて各自ログインしてください。',free:'{d} まで無料キャンセル',
-  total:'わかっている宿泊費の合計',unknown:'金額未入力',site:'予約サイト ›',sos:'緊急連絡先',police:'警察',fire:'救急・火事',hotel:'今夜の宿',phr:'使える日本語',copy:'コピー',copied:'コピー済',
-  other:'別の旅行を開く（合言葉を入れ直す）',wrong:'合言葉が違います',loading:'開いています…',lang:'中文',nights:'{n}泊',yen:'円'}
+ zh:{wk:'日一二三四五六',day:'第 {n} 天 / 共 {t} 天',before:'還有 {n} 天出發',after:'旅程結束了',during:'旅行中',today:'今天',list:'行程',ev:'驚喜',info:'資訊',
+  plan:'今天的安排',stay:'今晚住宿',noStay:'回國',map:'地圖',route:'怎麼去',call:'打電話',near:'附近可以去',evToday:'這幾天剛好有',
+  prev:'前一天',next:'後一天',ci:'入住',co:'退房',evTitle:'旅途中的驚喜',evLead:'這段期間、你會在附近的季節活動。日期是往年的參考，出發前請再查一次。',
+  nearBy:'{d} 你在附近',latest:'搜尋最新資訊 ›',stays:'住宿與費用',staysLead:'想看預約內容，請點預約網站並登入。',free:'{d} 前可免費取消',
+  total:'已知住宿費合計',unknown:'金額未填',sos:'緊急電話',police:'警察',fire:'救護車・火災',hotel:'今晚的旅館',phr:'用得到的日語',copy:'複製',copied:'已複製',
+  other:'換一個旅程（重新輸入暗號）',wrong:'暗號不對，請再確認一次',loading:'打開中…',lang:'日本語',nights:'{n} 晚',yen:'円',listLead:'{a} → {b}・{n}'},
+ ja:{wk:'日月火水木金土',day:'{n}日目 / 全{t}日',before:'出発まであと {n} 日',after:'旅行は終わりました',during:'旅行中',today:'今日',list:'旅程',ev:'出会い',info:'情報',
+  plan:'今日の予定',stay:'今夜の宿',noStay:'帰国',map:'地図',route:'行き方',call:'電話',near:'寄り道候補',evToday:'この時期の催し',
+  prev:'前の日',next:'次の日',ci:'チェックイン',co:'チェックアウト',evTitle:'旅先での出会い',evLead:'旅行中に近くで出会えそうな季節の催し。日付は例年の目安なので出発前に確認を。',
+  nearBy:'{d} 近くにいる',latest:'最新情報を検索 ›',stays:'宿と料金',staysLead:'予約の詳細は予約サイトを開いてログインしてください。',free:'{d} まで無料キャンセル',
+  total:'わかっている宿泊費の合計',unknown:'金額未入力',sos:'緊急連絡先',police:'警察',fire:'救急・火事',hotel:'今夜の宿',phr:'使える日本語',copy:'コピー',copied:'コピー済',
+  other:'別の旅行を開く（合言葉を入れ直す）',wrong:'合言葉が違います',loading:'開いています…',lang:'中文',nights:'{n}泊',yen:'円',listLead:'{a} → {b}・{n}'}
 };
 const PH=[['予約している〇〇です。','我是有預約的〇〇。'],['駅に着きました。迎えに来ていただけますか。','我們到車站了，可以來接我們嗎？'],['少し遅れます。','我們會晚一點到。'],['お風呂はどこですか。','請問溫泉在哪裡？'],['タクシーを呼んでいただけますか。','可以幫我們叫計程車嗎？'],['これをください。','我要這個。']];
-const ICON={today:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></svg>',
- list:'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9M11 12h6"/></svg>',
- ev:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
- info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
+const I=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const ICON={today:I('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+ list:I('<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9M11 12h6"/>'),
+ ev:I('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'),
+ info:I('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+ pin:I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ train:I('<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/>'),
+ tel:I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+ star:I('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>')};
 
-let T=null,lang=store.get('shiori-lang')||'zh',tab='today',cur=0,pass='';
+/* 地域ごとのイラスト（空の色と景色） */
+const PAL={
+ tk:{sky:['#fde3d6','#fff3ec'],far:'#f2c3b0',mid:'#e59a80',near:'#c9573a',kind:'city'},
+ st:{sky:['#dfe9f5','#f4f8fc'],far:'#b9cde6',mid:'#7d9fcb',near:'#3d6aa5',kind:'shrine'},
+ cb:{sky:['#dcefe6','#f2f9f5'],far:'#b5d7c6',mid:'#6fae8f',near:'#2f7d5b',kind:'river'},
+ gm:{sky:['#e4e8f1','#f6f7fb'],far:'#c9d1e2',mid:'#8e9cbb',near:'#4f5f86',kind:'snow'}};
+function scene(k,h=190,id='s'){
+  const p=PAL[k]||PAL.tk,g=`g${id}`;
+  const base=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#${g})"/>`;
+  const sun=`<circle cx="320" cy="56" r="26" fill="#fff" opacity=".85"/>`;
+  let art='';
+  if(p.kind==='city')art=`${sun}<path d="M290 40l40-8" stroke="${p.mid}" stroke-width="3" stroke-linecap="round"/><path d="M318 30l14 2-6 6z" fill="${p.mid}"/>
+   <path d="M0 150h400v${h}H0z" fill="${p.far}"/>
+   <g fill="${p.far}"><rect x="20" y="96" width="34" height="60" rx="3"/><rect x="62" y="78" width="26" height="78" rx="3"/><rect x="300" y="88" width="30" height="70" rx="3"/><rect x="336" y="104" width="40" height="54" rx="3"/></g>
+   <g fill="${p.mid}"><rect x="100" y="104" width="40" height="56" rx="3"/><rect x="150" y="70" width="30" height="90" rx="3"/><rect x="188" y="92" width="44" height="68" rx="3"/><rect x="246" y="112" width="40" height="48" rx="3"/></g>
+   <path d="M165 70V48M165 48l-6 22M165 48l6 22" stroke="${p.near}" stroke-width="3"/>
+   <path d="M0 160h400v${h}H0z" fill="${p.near}" opacity=".9"/>`;
+  if(p.kind==='shrine')art=`${sun}<path d="M0 130C80 100 140 104 210 122S330 120 400 104V${h}H0z" fill="${p.far}"/>
+   <g fill="${p.mid}"><ellipse cx="60" cy="128" rx="40" ry="34"/><ellipse cx="350" cy="124" rx="44" ry="36"/><ellipse cx="300" cy="140" rx="30" ry="24"/></g>
+   <path d="M0 152h400v${h}H0z" fill="${p.mid}" opacity=".7"/>
+   <g fill="#d9482b"><path d="M150 82c30 6 70 6 100 0l-3 10c-28 5-66 5-94 0z"/><rect x="160" y="100" width="80" height="7" rx="2"/><rect x="167" y="90" width="9" height="72"/><rect x="224" y="90" width="9" height="72"/><rect x="196" y="98" width="8" height="10"/></g>
+   <path d="M0 162h400v${h}H0z" fill="${p.near}" opacity=".85"/>`;
+  if(p.kind==='river')art=`${sun}<path d="M0 120L70 70l50 34 60-56 70 62 50-30 100 50V${h}H0z" fill="${p.far}"/>
+   <path d="M0 140l90-38 60 30 80-44 90 50 80-22V${h}H0z" fill="${p.mid}"/>
+   <path d="M0 168c90-18 190 14 400-10V${h}H0z" fill="#9fcbe0"/>
+   <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"><path class="steam" d="M300 150c-10-12 10-18 0-32"/><path class="steam" d="M318 150c-10-12 10-18 0-32"/><path class="steam" d="M336 150c-10-12 10-18 0-32"/></g>
+   <path d="M0 176c110-8 250 6 400-2V${h}H0z" fill="${p.near}"/>`;
+  if(p.kind==='snow')art=`${sun}<path d="M0 130L90 52l70 60 70-76 90 84 80-40V${h}H0z" fill="${p.mid}"/>
+   <g fill="#fff"><path d="M90 52l-22 19 12 2 10-8 10 9 12-4z"/><path d="M230 36l-26 28 14 2 12-10 12 12 14-4z"/></g>
+   <path d="M0 150c80-14 180-6 260 0s100-4 140-10V${h}H0z" fill="#fff"/>
+   <g fill="none" stroke="${p.mid}" stroke-width="5" stroke-linecap="round" opacity=".7"><path class="steam" d="M120 150c-10-12 10-18 0-32"/><path class="steam" d="M138 150c-10-12 10-18 0-32"/><path class="steam" d="M156 150c-10-12 10-18 0-32"/></g>
+   <path d="M70 176h140v-24l-70-20-70 20z" fill="${p.near}"/><g fill="#ffd9a3"><rect x="92" y="158" width="16" height="12"/><rect x="132" y="158" width="16" height="12"/><rect x="172" y="158" width="16" height="12"/></g>
+   <path d="M0 176h400v${h}H0z" fill="#e9edf5"/>`;
+  return `<svg class="scene" viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${base}${art}</svg>`;
+}
+
+let T=null,lang=store.get('shiori-lang')||'zh',tab='today',cur=0;
 const u=(k,o={})=>U[lang][k].replace(/\{(\w+)\}/g,(_,x)=>o[x]);
 const L=o=>o?(o[lang]??o.zh):'';
 const S=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
@@ -196,8 +265,7 @@ const wd=s=>U[lang].wk[D(s).getDay()];
 const yen=n=>n.toLocaleString('ja-JP')+U[lang].yen;
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const daysTo=s=>Math.round((D(s)-today())/864e5);
-const area=k=>T.areas[k]||{color:'#14171c'};
-const textC=c=>`color-mix(in srgb, ${c} 80%, var(--ink))`;
+const ext='target="_blank" rel="noopener"';
 
 // ---- unlock ----
 async function idOf(p){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('tabi-shiori|'+p)));return [...h].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16)}
@@ -210,80 +278,73 @@ async function open(p){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},key,unb64(j.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+function showLock(msg=''){ $('lockScene').innerHTML=scene('cb',200,'lk');$('lock').hidden=false;$('app').hidden=true;$('err').textContent=msg }
 async function tryOpen(p){
   $('err').textContent=U[lang].loading;
-  try{T=await open(p);pass=p;store.set('shiori-pass',p);
+  try{T=await open(p);store.set('shiori-pass',p);
     if(location.hash!=='#p='+encodeURIComponent(p))history.replaceState(null,'','#p='+encodeURIComponent(p));
     start();}
-  catch(e){$('lock').hidden=false;$('app').hidden=true;$('err').textContent=U.zh.wrong+'／'+U.ja.wrong;}
+  catch(e){showLock(U.zh.wrong+'／'+U.ja.wrong)}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();const p=$('pass').value.trim();if(p)tryOpen(p)});
 
 // ---- app ----
-function start(){
-  $('lock').hidden=true;$('app').hidden=false;
-  const n=daysTo(T.start),i=-n;
-  cur=Math.min(Math.max(i,0),T.days.length-1);
-  render();
-}
+function start(){$('lock').hidden=true;$('app').hidden=false;cur=Math.min(Math.max(-daysTo(T.start),0),T.days.length-1);render()}
 function tabsHTML(){return ['today','list','ev','info'].map(k=>`<button type="button" data-t="${k}" ${tab===k?'aria-current="page"':''}>${ICON[k]}<span>${esc(u(k))}</span></button>`).join('')}
+function inEv(e,d){const x=d.date.slice(5);return e.area===d.area&&x>=e.from&&x<=e.to}
+function status(){const n=daysTo(T.start);if(n>0)return u('before',{n});if(daysTo(T.end)<0)return u('after');return u('during')}
 
 function dayHTML(i){
-  const d=T.days[i],a=area(d.area),st=d.stay&&T.stays[d.stay],prev=T.days[i-1];
-  const evs=T.events.filter(e=>inEv(e,d));
-  const status=(()=>{const n=daysTo(T.start);if(n>0)return u('before',{n});if(daysTo(T.end)<0)return u('after');return ''})();
-  const book=st&&st.bookings.find(b=>b.note);
-  return `<div style="--c:${a.color};--c2:${textC(a.color)}">
-  <div class="dhead pad"><div class="n">${esc(status||u('day',{n:i+1,t:T.days.length}))}${status?'・'+esc(u('day',{n:i+1,t:T.days.length})):''}</div>
-   <div class="dt">${md(d.date)}（${wd(d.date)}）</div><div class="pl">${esc(L(d.place))}</div>
-   <div class="dnav"><button type="button" data-go="${i-1}" ${i===0?'disabled':''}>${u('prev')}</button><button type="button" data-go="${i+1}" ${i===T.days.length-1?'disabled':''}>${u('next')}</button></div></div>
-  <div class="pad">
-   <div class="sec"><div class="lbl">${u('plan')}</div><ul class="plan">${d.plan.map(p=>`<li><span class="t">${esc(p[0])}</span><span>${esc(L(p[1]))}</span></li>`).join('')}</ul>
-    ${(d.links||[]).map(l=>`<div class="btns"><a class="btn o" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(L(l[0]))}</a></div>`).join('')}</div>
-   <div class="sec"><div class="lbl">${st?u('stay'):u('noStay')}</div>
-    ${st?`<div class="stay"><div class="nm">${esc(L(st.name))}</div>
-      <div class="mt">${[book&&L(book.note),st.checkin&&u('ci')+' '+st.checkin,st.checkout&&u('co')+' '+st.checkout].filter(Boolean).map(esc).join('・')}</div>
-      ${st.tips?`<p class="tip">${esc(L(st.tips))}</p>`:''}
-      <div class="btns"><a class="btn" href="${esc(st.map)}" target="_blank" rel="noopener">${u('map')}</a>${d.from?`<a class="btn o" href="${esc(R(d.from,st.q))}" target="_blank" rel="noopener">${u('route')}</a>`:''}${st.tel?`<a class="btn o" href="tel:${esc(st.tel.replace(/-/g,''))}">${u('call')} ${esc(st.tel)}</a>`:''}</div></div>`
-     :`<div class="stay"><div class="btns"><a class="btn" href="${esc(R(d.from,d.to))}" target="_blank" rel="noopener">${u('route')}</a></div></div>`}
-   </div>
-   ${evs.length?`<div class="sec"><div class="lbl">${u('evToday')}</div>${evs.map(e=>`<a class="ev" style="--c:${area(e.area).color}" href="${esc(S(e.q))}" target="_blank" rel="noopener"><b>${esc(L(e.name))}</b><span>${esc(L(e.when))}</span></a>`).join('')}</div>`:''}
-   ${d.spots.length?`<div class="sec"><div class="lbl">${u('near')}</div>${d.spots.map(s=>`<a class="spot" href="${esc(S(s[2]))}" target="_blank" rel="noopener"><div><b>${esc(L(s[0]))}</b><p>${esc(L(s[1]))}</p></div><em>${u('search')} ›</em></a>`).join('')}</div>`:''}
-  </div></div>`;
+  const d=T.days[i],st=d.stay&&T.stays[d.stay],evs=T.events.filter(e=>inEv(e,d));
+  const book=st&&st.bookings.find(b=>b.note);const tIdx=-daysTo(T.start);
+  return `<div class="hero" style="--sky:${PAL[d.area]?.sky[1]||'#fff'}">${scene(d.area,190,'d'+i)}<span class="cd">${esc(status())}</span></div>
+  <div class="ticket">
+   <div class="top"><span class="dt">${md(d.date)}</span><span class="wd">${wd(d.date)}</span></div>
+   <div class="pl">${esc(L(d.place))}</div><div class="area">${esc(L(T.areas[d.area]))}</div>
+   <div class="dots">${T.days.map((_,k)=>`<i class="${k===i?'now':k<i?'on':''}"></i>`).join('')}</div>
+   <div class="dn"><button type="button" data-go="${i-1}" ${i===0?'disabled':''} aria-label="${u('prev')}">‹</button><span>${esc(u('day',{n:i+1,t:T.days.length}))}</span><button type="button" data-go="${i+1}" ${i===T.days.length-1?'disabled':''} aria-label="${u('next')}">›</button></div>
+  </div>
+  <div class="sec"><div class="lbl">${u('plan')}</div><ul class="tl">${d.plan.map(p=>`<li>${p[0]?`<span class="t">${esc(p[0])}</span>`:''}${esc(L(p[1]))}</li>`).join('')}</ul>
+   ${(d.links||[]).length?`<div class="btns">${d.links.map(l=>`<a class="btn o" href="${esc(l[1])}" ${ext}>${ICON.pin}${esc(L(l[0]))}</a>`).join('')}</div>`:''}</div>
+  <div class="sec stay"><div class="lbl">${st?u('stay'):u('noStay')}</div>
+   ${st?`<div class="nm">${esc(L(st.name))}</div>
+    <div class="chips">${[book&&L(book.note),st.checkin&&u('ci')+' '+st.checkin,st.checkout&&u('co')+' '+st.checkout].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+    ${st.tips?`<p class="tip">${esc(L(st.tips))}</p>`:''}
+    <div class="btns"><a class="btn" href="${esc(st.map)}" ${ext}>${ICON.pin}${u('map')}</a>${d.from?`<a class="btn o" href="${esc(R(d.from,st.q))}" ${ext}>${ICON.train}${u('route')}</a>`:''}${st.tel?`<a class="btn o" href="tel:${esc(st.tel.replace(/-/g,''))}">${ICON.tel}${u('call')}</a>`:''}</div>`
+   :`<div class="btns"><a class="btn" href="${esc(R(d.from,d.to))}" ${ext}>${ICON.train}${u('route')}</a></div>`}</div>
+  ${evs.length?`<div class="sec"><div class="lbl">${u('evToday')}</div>${evs.map(e=>`<a class="ev" href="${esc(S(e.q))}" ${ext}><span class="ic">${ICON.star}</span><div><b>${esc(L(e.name))}</b><span>${esc(L(e.when))}</span></div></a>`).join('')}</div>`:''}
+  ${d.spots.length?`<div class="sec"><div class="lbl">${u('near')}</div>${d.spots.map(s=>`<a class="spot" href="${esc(S(s[2]))}" ${ext}><div><b>${esc(L(s[0]))}</b><p>${esc(L(s[1]))}</p></div><em>›</em></a>`).join('')}</div>`:''}`;
 }
-function inEv(e,d){const mmdd=d.date.slice(5);return e.area===d.area&&mmdd>=e.from&&mmdd<=e.to}
-
 function listHTML(){
   const t=today();
-  return `<div class="pad"><h2>${esc(L(T.title))}</h2><p class="lead">${md(T.start)}（${wd(T.start)}）→ ${md(T.end)}（${wd(T.end)}）・${u('nights',{n:T.days.length-1})}</p>
-  ${T.days.map((d,i)=>{const st=d.stay&&T.stays[d.stay];const isT=+D(d.date)===+t;
-   return `<button type="button" class="row${isT?' today':''}" data-day="${i}" style="--a:${area(d.area).color}"><span class="bar"></span><span class="d"><b>${md(d.date)}</b><span>（${wd(d.date)}）</span></span><span class="p"><b>${esc(L(d.place))}</b><span>${esc(st?L(st.name):L(d.plan[0][1]))}</span></span></button>`}).join('')}</div>`;
+  return `<div class="page"><h2>${esc(L(T.title))}</h2><p class="lead">${esc(u('listLead',{a:md(T.start)+'（'+wd(T.start)+'）',b:md(T.end)+'（'+wd(T.end)+'）',n:u('nights',{n:T.days.length-1})}))}</p>
+  <ul class="days">${T.days.map((d,i)=>{const st=d.stay&&T.stays[d.stay];const isT=+D(d.date)===+t,past=D(d.date)<t;
+   return `<li class="${past?'past':''}"><button type="button" class="row${isT?' now':''}" data-day="${i}">${scene(d.area,120,'m'+i).replace('class="scene"','class="mini"')}<span class="d"><b>${md(d.date)}</b><span>（${wd(d.date)}）</span></span><span class="p"><b>${esc(L(d.place))}</b><span>${esc(st?L(st.name):L(d.plan[0][1]))}</span></span></button></li>`}).join('')}</ul></div>`;
 }
 function evHTML(){
-  return `<div class="pad"><h2>${u('evTitle')}</h2><p class="lead">${u('evLead')}</p>
-  ${T.events.map(e=>{const near=T.days.filter(d=>inEv(e,d)).map(d=>md(d.date));const c=area(e.area).color;
-   return `<div class="card" style="--a:${c}"><h3>${esc(L(e.name))}</h3><div class="w">${esc(L(e.when))}</div><p>${esc(L(e.note))}</p>
-   ${near.length?`<span class="near">${esc(u('nearBy',{d:near.join('・')}))}</span><br>`:''}<a href="${esc(S(e.q))}" target="_blank" rel="noopener">${u('latest')}</a></div>`}).join('')}</div>`;
+  return `<div class="page"><h2>${u('evTitle')}</h2><p class="lead">${u('evLead')}</p>
+  ${T.events.map((e,i)=>{const near=T.days.filter(d=>inEv(e,d)).map(d=>md(d.date));
+   return `<div class="card">${scene(e.area,110,'e'+i)}<div class="bd"><h3>${esc(L(e.name))}</h3><div class="w">${esc(L(e.when))}</div><p>${esc(L(e.note))}</p>
+   ${near.length?`<span class="near">${ICON.pin.replace('<svg','<svg width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.4"')}${esc(u('nearBy',{d:near.join('・')}))}</span>`:''}<a class="more" href="${esc(S(e.q))}" ${ext}>${u('latest')}</a></div></div>`}).join('')}</div>`;
 }
 function infoHTML(){
   const seen=[];
-  T.days.forEach(d=>{if(!d.stay)return;if(seen.length&&seen[seen.length-1].k===d.stay){seen[seen.length-1].dates.push(d.date)}else{seen.push({k:d.stay,dates:[d.date]})}});
+  T.days.forEach(d=>{if(!d.stay)return;const l=seen[seen.length-1];if(l&&l.k===d.stay)l.dates.push(d.date);else seen.push({k:d.stay,dates:[d.date]})});
   let sum=0;
   const rows=seen.map(g=>{const st=T.stays[g.k];return `<div class="st"><div class="when">${g.dates.map(x=>md(x)+'（'+wd(x)+'）').join('・')}</div><div class="nm">${esc(L(st.name))}</div>
-   ${st.bookings.length?st.bookings.map(b=>{if(b.price)sum+=b.price;return `<div class="bk">${b.price?`<span class="y">${yen(b.price)}</span>`:''}<span>${esc(L(b.note))}</span>${b.site?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.site)} ›</a>`:''}${b.free?`<span class="f">${esc(u('free',{d:md(b.free)}))}</span>`:''}</div>`}).join(''):`<div class="bk"><span class="f">${u('unknown')}</span></div>`}</div>`}).join('');
+   ${st.bookings.length?st.bookings.map(b=>{if(b.price)sum+=b.price;return `<div class="bk">${b.price?`<span class="y">${yen(b.price)}</span>`:''}<span class="n">${esc(L(b.note))}</span>${b.site?`<a href="${esc(b.url)}" ${ext}>${esc(b.site)} ›</a>`:''}${b.free?`<span class="f">${esc(u('free',{d:md(b.free)}))}</span>`:''}</div>`}).join(''):`<div class="bk"><span class="n">${u('unknown')}</span></div>`}</div>`}).join('');
   const d=T.days[cur],st=d&&d.stay&&T.stays[d.stay];
-  return `<div class="pad"><h2>${u('stays')}</h2><p class="lead">${u('staysLead')}</p>${rows}
-  <div class="tot"><span>${u('total')}</span><b>${yen(sum)}</b></div>
-  <h2>${u('sos')}</h2><div class="sos"><a href="tel:110">${u('police')}<b>110</b></a><a href="tel:119">${u('fire')}<b>119</b></a>
-   ${st&&st.tel?`<a href="tel:${esc(st.tel.replace(/-/g,''))}" style="grid-column:1/-1">${u('hotel')}：${esc(L(st.name))}<b style="color:var(--ink)">${esc(st.tel)}</b></a>`:''}</div>
-  <h2>${u('phr')}</h2>${PH.map((p,i)=>`<div class="ph"><div><div class="jp">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div></div><button type="button" data-cp="${i}">${u('copy')}</button></div>`).join('')}
-  <p class="foot"><button type="button" class="linkbtn" id="other">${u('other')}</button></p></div>`;
+  return `<div class="page"><h2>${u('stays')}</h2><p class="lead">${u('staysLead')}</p>
+  <div class="sec">${rows}<div class="tot"><span>${u('total')}</span><b>${yen(sum)}</b></div></div>
+  <div class="sec"><div class="lbl">${u('sos')}</div><div class="sos"><a href="tel:110">${u('police')}<b>110</b></a><a href="tel:119">${u('fire')}<b>119</b></a>
+   ${st&&st.tel?`<a href="tel:${esc(st.tel.replace(/-/g,''))}" style="grid-column:1/-1">${u('hotel')}・${esc(L(st.name))}<b>${esc(st.tel)}</b></a>`:''}</div></div>
+  <div class="sec"><div class="lbl">${u('phr')}</div>${PH.map((p,i)=>`<div class="ph"><div><div class="jp">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div></div><button type="button" data-cp="${i}">${u('copy')}</button></div>`).join('')}</div>
+  <button type="button" class="linkbtn" id="other">${u('other')}</button></div>`;
 }
 
 function render(){
   document.documentElement.lang=lang==='ja'?'ja':'zh-Hant';document.body.classList.toggle('ja',lang==='ja');
   $('ttl').textContent=L(T.title);$('lang').textContent=U[lang].lang;
-  $('prog').innerHTML=T.days.map((d,i)=>`<i style="--a:${area(d.area).color}" class="${i<=cur?'on':''}"></i>`).join('');
   $('tabs').innerHTML=tabsHTML();
   $('view').innerHTML=tab==='today'?dayHTML(cur):tab==='list'?listHTML():tab==='ev'?evHTML():infoHTML();
 }
@@ -295,17 +356,16 @@ document.addEventListener('click',async e=>{
   if(b.dataset.go!=null)return go('today',+b.dataset.go);
   if(b.dataset.day!=null)return go('today',+b.dataset.day);
   if(b.id==='lang'){lang=lang==='zh'?'ja':'zh';store.set('shiori-lang',lang);return render()}
-  if(b.id==='other'){store.del('shiori-pass');history.replaceState(null,'',location.pathname);T=null;$('app').hidden=true;$('lock').hidden=false;$('pass').value='';$('err').textContent='';return}
+  if(b.id==='other'){store.del('shiori-pass');history.replaceState(null,'',location.pathname);T=null;$('pass').value='';return showLock()}
   if(b.dataset.cp!=null){try{await navigator.clipboard.writeText(PH[b.dataset.cp][0]);b.textContent=u('copied')}catch(_){}}
 });
-// swipe between days on the today tab
-let sx=null;
-document.addEventListener('touchstart',e=>{if(tab==='today'&&T)sx=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){const n=cur+(dx<0?1:-1);if(n>=0&&n<T.days.length)go('today',n)}},{passive:true});
+let sx=null,sy=0;
+document.addEventListener('touchstart',e=>{if(tab==='today'&&T){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=cur+(dx<0?1:-1);if(n>=0&&n<T.days.length)go('today',n)}},{passive:true});
 
 const m=location.hash.match(/^#p=(.+)$/);
 const p0=m?decodeURIComponent(m[1]):store.get('shiori-pass');
-if(p0)tryOpen(p0);else $('lock').hidden=false;
+if(p0)tryOpen(p0);else showLock();
 }
 </script>
 </body>
