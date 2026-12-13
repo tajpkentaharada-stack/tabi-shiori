@@ -92,6 +92,11 @@ header .lang{min-height:40px;padding:0 16px;border-radius:999px;border:0;backgro
 .tl .pm{display:block;text-decoration:none}
 .tl .pm em{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-style:normal;font-size:14px;font-weight:700;color:var(--ai);background:var(--aiTint);border-radius:999px;padding:1px 10px 1px 6px;vertical-align:2px;white-space:nowrap}
 .tl .pm em svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4}
+.tl li.lg{padding:0 0 10px 26px;font-size:14px}
+.tl li.lg::before{border:0;background:none;content:"";}
+.tl li.lg::after{top:-6px!important}
+.tl .lg a{display:inline-flex;align-items:center;gap:5px;color:var(--ai);font-weight:700;text-decoration:none;border:1.5px dashed #b9c6dc;border-radius:999px;padding:3px 12px 3px 8px;background:#fff}
+.tl .lg svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tl .t{display:block;font-weight:900;color:var(--shuInk);font-size:16px;line-height:1.3}
 .stay .nm{font-size:23px;font-weight:900;line-height:1.3}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -178,6 +183,34 @@ button.playing{background:var(--shu)!important;color:#fff!important}
 .sb button.o{background:var(--bg);color:var(--ink)}
 .trans{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:16px;background:var(--aiTint);color:var(--ai);font-weight:700;text-decoration:none}
 .page .sec{margin:0 0 12px}
+.pc{padding:14px 0;border-top:1px solid var(--line)}
+.sec .lbl+.pc,.pc:first-child{border-top:0;padding-top:2px}
+.pc .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc b{font-size:18px;line-height:1.35}
+.pc .ds{flex:none;font-size:14px;font-weight:700;color:var(--ai);white-space:nowrap}
+.pc p{color:var(--sub);font-size:15px;line-height:1.5;margin:2px 0 8px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--sub)}
+.tg .y{background:var(--shuTint);color:var(--shuInk)}
+.pc .btns{margin-top:10px}.pc .btn{min-height:44px;font-size:16px;flex-basis:110px}
+.more{display:block;width:100%;margin-top:6px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:16px;color:var(--ai)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.flt button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;color:var(--ink);min-height:40px}
+.flt button[aria-pressed="true"]{background:var(--shu);border-color:var(--shu);color:#fff}
+.bases{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bases button{flex:none}
+.bases button[aria-pressed="true"]{background:var(--ai);border-color:var(--ai)}
+.cnt{color:var(--sub);font-size:14px;margin:8px 2px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:16px;padding:5px;margin:8px 0 4px}
+.seg button{border:0;border-radius:12px;background:none;min-height:48px;font-weight:700;font-size:16px;color:var(--sub);line-height:1.3;padding:4px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--shuInk);box-shadow:var(--sh)}
+.undec{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#fff4d6;color:#8a5a00;font-size:13px;font-weight:700;vertical-align:3px}
+.dl{background:#fff4d6;color:#6b4600;border-radius:14px;padding:10px 12px;font-size:15px;font-weight:700;line-height:1.5;margin:8px 0}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.cmp th,.cmp td{padding:9px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
+.cmp thead th{border-top:0;font-size:16px;color:var(--shuInk)}
+.cmp tbody th{color:var(--sub);font-weight:700;width:30%}
+.cmp td b{font-size:17px}
 .linkbtn{display:block;margin:18px auto 0;background:none;border:0;padding:12px;font-weight:700;color:var(--sub);text-decoration:underline;font-size:15px}
 
 /* bottom nav */
@@ -228,17 +261,21 @@ const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
 
 const U={
- zh:{wk:'日一二三四五六',day:'第 {n} 天 / 共 {t} 天',before:'還有 {n} 天出發',after:'旅程結束了',during:'旅行中',today:'今天',list:'行程',ev:'驚喜',info:'資訊',
+ zh:{wk:'日一二三四五六',day:'第 {n} 天 / 共 {t} 天',before:'還有 {n} 天出發',after:'旅程結束了',during:'旅行中',today:'今天',list:'行程',ev:'去哪玩',info:'資訊',
   plan:'今天的安排',stay:'今晚住宿',noStay:'回國',map:'地圖',route:'怎麼去',call:'打電話',near:'附近可以去',evToday:'這幾天剛好有',
   prev:'前一天',next:'後一天',ci:'入住',co:'退房',evTitle:'旅途中的驚喜',evLead:'這段期間、你會在附近的季節活動。日期是往年的參考，出發前請再查一次。',
   nearBy:'{d} 你在附近',latest:'搜尋最新資訊 ›',stays:'住宿與費用',staysLead:'想看預約內容，請點預約網站並登入。',free:'{d} 前可免費取消',
   total:'已知住宿費合計',unknown:'金額未填',sos:'緊急電話',police:'警察',fire:'救護車・火災',hotel:'今晚的旅館',phr:'用得到的日語',sayToday:'今天用得到的日語',show:'給對方看',speak:'念出來',playing:'播放中…',nosound:'這台手機無法播放聲音，請用「給對方看」。',close:'關閉',trans:'其他的話：用 Google 翻譯',
+  go:'去哪玩',goTitle:'附近可以去的地方',goLead:'以住宿為起點，由近到遠。時間是開車的參考，坐電車請按「怎麼去」。',all:'看全部 {n} 個 ›',clear:'全部',drive:'開車 {m} 分・{k} km',walk:'走路約 {m} 分',far:'約 {k} km',pfree:'免費',pyen:'每人約 {y} 円',search:'搜尋',cnt:'{n} 個地方・金額是參考',
+  undec:'還在決定',cmp:'兩個方案比一比',cPrice:'住宿費',cMeal:'餐食',cFrom:'從前一晚的飯店開車',cTo:'隔天到下一間飯店',cOnsen:'溫泉',cFree:'免費取消',cNear:'附近可以去',decide:'{d} 前決定的話，選哪個都能免費取消另一個',candTot:'還在決定的住宿（{d}）不算在合計裡',nPl:'{n} 個',
   other:'切換旅程・輸入其他暗號',wrong:'暗號不對，請再確認一次',loading:'打開中…',lang:'日本語',nights:'{n} 晚',yen:'円',listLead:'{a} → {b}・{n}'},
- ja:{wk:'日月火水木金土',day:'{n}日目 / 全{t}日',before:'出発まであと {n} 日',after:'旅行は終わりました',during:'旅行中',today:'今日',list:'旅程',ev:'出会い',info:'情報',
+ ja:{wk:'日月火水木金土',day:'{n}日目 / 全{t}日',before:'出発まであと {n} 日',after:'旅行は終わりました',during:'旅行中',today:'今日',list:'旅程',ev:'行き先',info:'情報',
   plan:'今日の予定',stay:'今夜の宿',noStay:'帰国',map:'地図',route:'行き方',call:'電話',near:'寄り道候補',evToday:'この時期の催し',
   prev:'前の日',next:'次の日',ci:'チェックイン',co:'チェックアウト',evTitle:'旅先での出会い',evLead:'旅行中に近くで出会えそうな季節の催し。日付は例年の目安なので出発前に確認を。',
   nearBy:'{d} 近くにいる',latest:'最新情報を検索 ›',stays:'宿と料金',staysLead:'予約の詳細は予約サイトを開いてログインしてください。',free:'{d} まで無料キャンセル',
   total:'わかっている宿泊費の合計',unknown:'金額未入力',sos:'緊急連絡先',police:'警察',fire:'救急・火事',hotel:'今夜の宿',phr:'使える日本語',sayToday:'今日使える日本語',show:'相手に見せる',speak:'読み上げ',playing:'再生中…',nosound:'この端末では音声を再生できません。「相手に見せる」を使ってください。',close:'閉じる',trans:'ほかの言葉は Google翻訳で',
+  go:'行き先',goTitle:'行ける場所',goLead:'宿から近い順。時間は車の目安です。電車なら「行き方」を押してください。',all:'全部見る（{n}件）›',clear:'すべて',drive:'車で{m}分・{k}km',walk:'歩いて約{m}分',far:'約{k}km',pfree:'無料',pyen:'1人 約{y}円',search:'検索',cnt:'{n}件・金額は目安',
+  undec:'検討中',cmp:'2つの案を比べる',cPrice:'宿代',cMeal:'食事',cFrom:'前の宿から車で',cTo:'翌日、次の宿まで車で',cOnsen:'温泉',cFree:'無料キャンセル',cNear:'近くの行き先',decide:'{d} までに決めれば、どちらを選んでももう一方を無料で取り消せます',candTot:'検討中の宿（{d}）は合計に入れていません',nPl:'{n}件',
   other:'旅行を切り替える・合言葉を入れる',wrong:'合言葉が違います',loading:'開いています…',lang:'中文',nights:'{n}泊',yen:'円',listLead:'{a} → {b}・{n}'}
 };
 const PH=[['すみません。','不好意思。'],['ありがとうございます。','謝謝。'],['トイレはどこですか。','請問廁所在哪裡？'],['駅に着きました。迎えに来ていただけますか。','我們到車站了，可以來接我們嗎？'],['少し遅れます。','我們會晚一點到。'],['お風呂はどこですか。','請問溫泉在哪裡？'],['タクシーを呼んでいただけますか。','可以幫我們叫計程車嗎？'],['これをください。','我要這個。']];
@@ -337,6 +374,18 @@ async function tryOpen(p){
 $('f').addEventListener('submit',e=>{e.preventDefault();const p=$('pass').value.trim();if(p)tryOpen(p)});
 
 // ---- app ----
+const TAG={photo:['拍照好看','映え'],exp:['體驗','体験'],food:['美食','グルメ'],see:['觀光','観光'],shop:['購物','買い物'],onsen:['溫泉','温泉'],nature:['大自然','自然'],shrine:['神社寺廟','寺社'],rain:['下雨也OK','雨でもOK'],easy:['少走路','歩き少なめ'],night:['晚上也行','夜もOK'],limited:['冬季限定','冬だけ'],free:['免費','無料'],cheap:['便宜','安い'],pricey:['偏貴','高め']};
+const tl=k=>TAG[k][lang==='ja'?1:0];
+const ptags=p=>[...p.tags,...(p.yen===0?['free']:p.yen&&p.yen<=1000?['cheap']:p.yen>=3000?['pricey']:[])];
+let pBase=null;const pTags=new Set();
+const optKey=d=>'shiori-opt-'+T.start+'-'+d.date;
+function stayOf(d){if(!d.opts)return d.stay;const k=store.get(optKey(d));const o=d.opts.find(x=>x.k===k)||d.opts[0];return o.stay}
+function distTxt(p,st){if(p.km==null)return '';if(st.car)return u('drive',{m:p.min,k:p.km});return p.km<=1.5?u('walk',{m:Math.max(1,Math.round(p.km/4*60))}):u('far',{k:Math.round(p.km)})}
+function placeHTML(p){const st=T.stays[p.base];
+  return `<div class="pc"><div class="h"><b>${esc(L(p.n))}</b><span class="ds">${esc(distTxt(p,st))}</span></div><p>${esc(L(p.d))}</p>
+  <div class="tg">${p.tags.map(k=>`<span>${esc(tl(k))}</span>`).join('')}${p.yen===0?`<span class="y">${u('pfree')}</span>`:p.yen?`<span class="y">${esc(u('pyen',{y:p.yen.toLocaleString()}))}</span>`:''}</div>
+  <div class="btns"><a class="btn o" href="${esc(R(st.q,p.q,st.car?'driving':'transit'))}" ${ext}>${st.car?ICON.car:ICON.train}${u('route')}</a><a class="btn o" href="${esc(S(p.q))}" ${ext}>${ICON.globe}${u('search')}</a></div></div>`}
+const byKm=(a,b)=>(a.km??999)-(b.km??999);
 function start(){$('lock').hidden=true;$('app').hidden=false;cur=Math.min(Math.max(-daysTo(T.start),0),T.days.length-1);render()}
 function tabsHTML(){return ['today','list','ev','info'].map(k=>`<button type="button" data-t="${k}" ${tab===k?'aria-current="page"':''}>${ICON[k]}<span>${esc(u(k))}</span></button>`).join('')}
 function inEv(e,d){const x=d.date.slice(5);return (d.areas||[d.area]).includes(e.area)&&x>=e.from&&x<=e.to}
@@ -344,7 +393,8 @@ function status(){const n=daysTo(T.start);if(n>0)return u('before',{n});if(daysT
 
 const phHTML=p=>`<div class="ph" data-ja="${esc(p[0])}" data-zh="${esc(p[1])}"><div class="jp">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div><div class="pb"><button type="button" data-show>${ICON.eye}${u('show')}</button><button type="button" class="o" data-speak>${ICON.spk}<span>${u('speak')}</span></button></div></div>`;
 function dayHTML(i){
-  const d=T.days[i],st=d.stay&&T.stays[d.stay],evs=T.events.filter(e=>inEv(e,d));
+  const d=T.days[i],sk=stayOf(d),st=sk&&T.stays[sk],evs=T.events.filter(e=>inEv(e,d));
+  const near=(T.places||[]).filter(p=>p.base===sk).sort(byKm);
   const book=st&&st.bookings.find(b=>b.note);const tIdx=-daysTo(T.start);
   return `<div class="hero" style="--sky:${PAL[d.area]?.sky[1]||'#fff'}">${scene(d.area,190,'d'+i)}<span class="cd">${esc(status())}</span></div>
   <div class="ticket">
@@ -353,9 +403,10 @@ function dayHTML(i){
    <div class="dots">${T.days.map((_,k)=>`<i class="${k===i?'now':k<i?'on':''}"></i>`).join('')}</div>
    <div class="dn"><button type="button" data-go="${i-1}" ${i===0?'disabled':''} aria-label="${u('prev')}">‹</button><span>${esc(u('day',{n:i+1,t:T.days.length}))}</span><button type="button" data-go="${i+1}" ${i===T.days.length-1?'disabled':''} aria-label="${u('next')}">›</button></div>
   </div>
-  <div class="sec"><div class="lbl">${u('plan')}</div><ul class="tl">${d.plan.map(p=>`<li>${p[0]?`<span class="t">${esc(p[0])}</span>`:''}${p[2]?`<a class="pm" href="${esc(M(p[2]))}" ${ext}>${esc(L(p[1]))}<em>${ICON.pin}${u('map')}</em></a>`:esc(L(p[1]))}</li>`).join('')}</ul>
+  <div class="sec"><div class="lbl">${u('plan')}</div><ul class="tl">${d.plan.map((p,k)=>`${legHTML(d,k)}<li>${p[0]?`<span class="t">${esc(p[0])}</span>`:''}${p[2]?`<a class="pm" href="${esc(M(p[2]))}" ${ext}>${esc(L(p[1]))}<em>${ICON.pin}${u('map')}</em></a>`:esc(L(p[1]))}</li>`).join('')}</ul>
    ${(d.links||[]).length?`<div class="btns">${d.links.map(l=>`<a class="btn o" href="${esc(l[1])}" ${ext}>${ICON.pin}${esc(L(l[0]))}</a>`).join('')}</div>`:''}</div>
-  <div class="sec stay"><div class="lbl">${st?u('stay'):u('noStay')}</div>
+  ${d.opts?optHTML(d):''}
+  <div class="sec stay"><div class="lbl">${st?u('stay'):u('noStay')}${d.opts?`<span class="undec">${u('undec')}</span>`:''}</div>
    ${st?`<div class="nm">${esc(L(st.name))}</div>
     <div class="chips">${[book&&L(book.note),st.checkin&&u('ci')+' '+st.checkin,st.checkout&&u('co')+' '+st.checkout].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
     ${st.tips?`<p class="tip">${esc(L(st.tips))}</p>`:''}
@@ -363,14 +414,46 @@ function dayHTML(i){
    :`<div class="btns"><a class="btn" href="${esc(R(d.from,d.to))}" ${ext}>${ICON.train}${u('route')}</a></div>`}</div>
   ${(d.say||[]).length?`<div class="sec"><div class="lbl">${u('sayToday')}</div>${d.say.map(phHTML).join('')}</div>`:''}
   ${evs.length?`<div class="sec"><div class="lbl">${u('evToday')}</div>${evs.map(e=>`<a class="ev" href="${esc(S(e.q))}" ${ext}><span class="ic">${ICON.star}</span><div><b>${esc(L(e.name))}</b><span>${esc(L(e.when))}</span></div></a>`).join('')}</div>`:''}
-  ${d.spots.length?`<div class="sec"><div class="lbl">${u('near')}</div>${d.spots.map(s=>`<a class="spot" href="${esc(S(s[2]))}" ${ext}><div><b>${esc(L(s[0]))}</b><p>${esc(L(s[1]))}</p></div><em>›</em></a>`).join('')}</div>`:''}`;
+  ${near.length?`<div class="sec"><div class="lbl">${u('near')}</div>${near.slice(0,3).map(placeHTML).join('')}<button type="button" class="more" data-base="${sk}">${esc(u('all',{n:near.length}))}</button></div>`:''}
+  ${!near.length&&d.spots.length?`<div class="sec"><div class="lbl">${u('near')}</div>${d.spots.map(s=>`<a class="spot" href="${esc(S(s[2]))}" ${ext}><div><b>${esc(L(s[0]))}</b><p>${esc(L(s[1]))}</p></div><em>›</em></a>`).join('')}</div>`:''}`;
 }
+function legHTML(d,k){const g=d.legs&&d.legs[k];if(!g||!g.fromq||(g.km!=null&&g.km<0.2))return '';const car=d.mode==='driving';
+  const t=car&&g.min!=null?u('drive',{m:g.min,k:g.km}):g.km!=null?(g.km<=1.5?u('walk',{m:Math.max(1,Math.round(g.km/4*60))}):u('far',{k:Math.round(g.km)})):'';
+  return `<li class="lg"><a href="${esc(R(g.fromq,d.plan[k][2],car?'driving':'transit'))}" ${ext}>${car?ICON.car:ICON.train}${esc(t)}${car?'':' ・'+esc(u('route'))} ›</a></li>`}
+function optHTML(d){
+  const cur=stayOf(d),sum=k=>T.stays[k].bookings.reduce((a,b)=>a+(b.price||0),0),fr=x=>x?u('drive',{m:x.min,k:x.km}):'-';
+  const free=k=>{const f=T.stays[k].bookings.map(b=>b.free).filter(Boolean).sort()[0];return f?md(f):'-'};
+  const row=(h,f)=>`<tr><th>${h}</th>${d.opts.map(o=>`<td>${f(o)}</td>`).join('')}</tr>`;
+  return `<div class="sec"><div class="lbl">${u('cmp')}</div>
+  <div class="seg">${d.opts.map(o=>`<button type="button" data-opt="${o.k}" data-od="${d.date}" aria-pressed="${o.stay===cur}">${esc(L(o.label))}</button>`).join('')}</div>
+  ${d.decide?`<div class="dl">${esc(u('decide',{d:md(d.decide)}))}</div>`:''}
+  <table class="cmp"><thead><tr><th></th>${d.opts.map(o=>`<th>${esc(L(o.label))}</th>`).join('')}</tr></thead><tbody>
+  ${row(u('cPrice'),o=>`<b>${yen(sum(o.stay))}</b>${o.extra?'<br>'+esc(L(o.extra)):''}`)}
+  ${row(u('cMeal'),o=>esc(L(o.meal)))}
+  ${row(u('cOnsen'),o=>esc(L(o.onsen)))}
+  ${row(u('cFrom'),o=>esc(fr(o.from)))}
+  ${row(u('cTo'),o=>esc(fr(o.to)))}
+  ${row(u('cFree'),o=>esc(free(o.stay)))}
+  ${row(u('cNear'),o=>esc(u('nPl',{n:(T.places||[]).filter(p=>p.base===o.stay).length})))}
+  </tbody></table></div>`}
 function listHTML(){
   const t=today();
   return `<div class="page"><h2>${esc(L(T.title))}</h2><p class="lead">${esc(u('listLead',{a:md(T.start)+'（'+wd(T.start)+'）',b:md(T.end)+'（'+wd(T.end)+'）',n:u('nights',{n:T.days.length-1})}))}</p>
   <ul class="days">${T.days.map((d,i)=>{const st=d.stay&&T.stays[d.stay];const isT=+D(d.date)===+t,past=D(d.date)<t;
-   return `<li class="${past?'past':''}"><button type="button" class="row${isT?' now':''}" data-day="${i}">${scene(d.area,120,'m'+i).replace('class="scene"','class="mini"')}<span class="d"><b>${md(d.date)}</b><span>（${wd(d.date)}）</span></span><span class="p"><b>${esc(L(d.place))}</b><span>${esc(st?L(st.name):L(d.plan[0][1]))}</span></span></button></li>`}).join('')}</ul></div>`;
+   return `<li class="${past?'past':''}"><button type="button" class="row${isT?' now':''}" data-day="${i}">${scene(d.area,120,'m'+i).replace('class="scene"','class="mini"')}<span class="d"><b>${md(d.date)}</b><span>（${wd(d.date)}）</span></span><span class="p"><b>${esc(L(d.place))}</b><span>${esc(d.opts?d.opts.map(o=>L(o.label)).join(' / '):st?L(st.name):L(d.plan[0][1]))}</span></span></button></li>`}).join('')}</ul></div>`;
 }
+function goHTML(){
+  const ks=[];T.days.forEach(d=>(d.opts?d.opts.map(o=>o.stay):[d.stay]).forEach(k=>{if(k&&!ks.some(x=>x.k===k)&&(T.places||[]).some(p=>p.base===k))ks.push({k,d})}));
+  if(!ks.length)return '';
+  if(!ks.some(x=>x.k===pBase)){const s=stayOf(T.days[cur]);pBase=ks.some(x=>x.k===s)?s:ks[0].k}
+  const all=T.places.filter(p=>p.base===pBase),has=new Set(all.flatMap(ptags));
+  const list=all.filter(p=>[...pTags].every(t=>ptags(p).includes(t))).sort(byKm);
+  const lab=x=>{const o=x.d.opts&&x.d.opts.find(o=>o.stay===x.k);return md(x.d.date)+' '+(o?L(o.label):L(T.stays[x.k].short||T.stays[x.k].name))};
+  return `<div class="page"><h2>${u('goTitle')}</h2><p class="lead">${u('goLead')}</p>
+  <div class="flt bases">${ks.map(x=>`<button type="button" data-base="${x.k}" aria-pressed="${x.k===pBase}">${esc(lab(x))}</button>`).join('')}</div>
+  <div class="flt"><button type="button" data-tag="" aria-pressed="${!pTags.size}">${u('clear')}</button>${Object.keys(TAG).filter(k=>has.has(k)).map(k=>`<button type="button" data-tag="${k}" aria-pressed="${pTags.has(k)}">${esc(tl(k))}</button>`).join('')}</div>
+  <p class="cnt">${esc(u('cnt',{n:list.length}))}</p>
+  <div class="sec">${list.map(placeHTML).join('')}</div></div>`+evHTML()}
 function evHTML(){
   return `<div class="page"><h2>${u('evTitle')}</h2><p class="lead">${u('evLead')}</p>
   ${T.events.map((e,i)=>{const near=T.days.filter(d=>inEv(e,d)).map(d=>md(d.date));
@@ -379,13 +462,14 @@ function evHTML(){
 }
 function infoHTML(){
   const seen=[];
-  T.days.forEach(d=>{if(!d.stay)return;const l=seen[seen.length-1];if(l&&l.k===d.stay)l.dates.push(d.date);else seen.push({k:d.stay,dates:[d.date]})});
+  const cand=T.days.filter(d=>d.opts);const ck=new Set(cand.flatMap(d=>d.opts.map(o=>o.stay)));
+  T.days.forEach(d=>{if(!d.stay)return;if(d.opts){d.opts.forEach(o=>seen.push({k:o.stay,dates:[d.date]}));return}const l=seen[seen.length-1];if(l&&l.k===d.stay)l.dates.push(d.date);else seen.push({k:d.stay,dates:[d.date]})});
   let sum=0;
-  const rows=seen.map(g=>{const st=T.stays[g.k];return `<div class="st"><div class="when">${g.dates.map(x=>md(x)+'（'+wd(x)+'）').join('・')}</div><div class="nm">${esc(L(st.name))}</div>
-   ${st.bookings.length?st.bookings.map(b=>{if(b.price)sum+=b.price;return `<div class="bk">${b.price?`<span class="y">${yen(b.price)}</span>`:''}<span class="n">${esc(L(b.note))}</span>${b.site?`<a href="${esc(b.url)}" ${ext}>${esc(b.site)} ›</a>`:''}${b.free?`<span class="f">${esc(u('free',{d:md(b.free)}))}</span>`:''}</div>`}).join(''):`<div class="bk"><span class="n">${u('unknown')}</span></div>`}</div>`}).join('');
+  const rows=seen.map(g=>{const st=T.stays[g.k];const c=ck.has(g.k);return `<div class="st"><div class="when">${g.dates.map(x=>md(x)+'（'+wd(x)+'）').join('・')}${c?`<span class="undec">${u('undec')}</span>`:''}</div><div class="nm">${esc(L(st.name))}</div>
+   ${st.bookings.length?st.bookings.map(b=>{if(b.price&&!c)sum+=b.price;return `<div class="bk">${b.price?`<span class="y">${yen(b.price)}</span>`:''}<span class="n">${esc(L(b.note))}</span>${b.site?`<a href="${esc(b.url)}" ${ext}>${esc(b.site)} ›</a>`:''}${b.free?`<span class="f">${esc(u('free',{d:md(b.free)}))}</span>`:''}</div>`}).join(''):`<div class="bk"><span class="n">${u('unknown')}</span></div>`}</div>`}).join('');
   const d=T.days[cur],st=d&&d.stay&&T.stays[d.stay];
   return `<div class="page"><h2>${u('stays')}</h2><p class="lead">${u('staysLead')}</p>
-  <div class="sec">${rows}<div class="tot"><span>${u('total')}</span><b>${yen(sum)}</b></div></div>
+  <div class="sec">${rows}<div class="tot"><span>${u('total')}</span><b>${yen(sum)}</b></div>${cand.length?`<p class="cnt">${esc(u('candTot',{d:cand.map(d=>md(d.date)).join('・')}))}</p>`:''}</div>
   <div class="sec"><div class="lbl">${u('sos')}</div><div class="sos"><a href="tel:110">${u('police')}<b>110</b></a><a href="tel:119">${u('fire')}<b>119</b></a>
    ${st&&st.tel?`<a href="tel:${esc(st.tel.replace(/-/g,''))}" style="grid-column:1/-1">${u('hotel')}・${esc(L(st.name))}<b>${esc(st.tel)}</b></a>`:''}</div></div>
   <div class="sec"><div class="lbl">${u('phr')}</div>${(T.phrases||PH).map(phHTML).join('')}<a class="trans" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" ${ext}>${ICON.globe}${u('trans')}</a></div>
@@ -396,7 +480,8 @@ function render(){
   document.documentElement.lang=lang==='ja'?'ja':'zh-Hant';document.body.classList.toggle('ja',lang==='ja');
   $('ttl').textContent=L(T.title);$('lang').textContent=U[lang].lang;
   $('tabs').innerHTML=tabsHTML();
-  $('view').innerHTML=tab==='today'?dayHTML(cur):tab==='list'?listHTML():tab==='ev'?evHTML():infoHTML();
+  $('view').innerHTML=tab==='today'?dayHTML(cur):tab==='list'?listHTML():tab==='ev'?goHTML():infoHTML();
+  const sb=document.querySelector('.bases [aria-pressed="true"]');if(sb)sb.parentNode.scrollLeft=sb.offsetLeft-16;
 }
 function go(t,i){if(i!=null)cur=i;tab=t;render();scrollTo(0,0)}
 
@@ -407,6 +492,9 @@ document.addEventListener('click',async e=>{
   if(!T)return;
   if(b.id==='trip')return showLock();
   if(b.dataset.t)return go(b.dataset.t);
+  if(b.dataset.base){pBase=b.dataset.base;pTags.clear();return go('ev')}
+  if(b.dataset.tag!=null){const k=b.dataset.tag;if(!k)pTags.clear();else pTags.has(k)?pTags.delete(k):pTags.add(k);const y=scrollY;render();return scrollTo(0,y)}
+  if(b.dataset.opt){const d=T.days.find(x=>x.date===b.dataset.od);store.set(optKey(d),b.dataset.opt);const y=scrollY;render();return scrollTo(0,y)}
   if(b.dataset.go!=null)return go('today',+b.dataset.go);
   if(b.dataset.day!=null)return go('today',+b.dataset.day);
   if(b.id==='lang'){lang=lang==='zh'?'ja':'zh';store.set('shiori-lang',lang);return render()}
